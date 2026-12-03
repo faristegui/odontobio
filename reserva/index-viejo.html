@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  />
+
+  <title>Solicitar sesión virtual | Salud integrativa</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FCFAF7",
+
+            sage: {
+              50: "#F3F8F5",
+              100: "#E6F0EA",
+              200: "#D4E5DA",
+              300: "#B9D4C2",
+              400: "#9DBEAA",
+              500: "#7FA58D",
+              600: "#688D76",
+            },
+
+            blush: {
+              50: "#FFF8F8",
+              100: "#FBEAEA",
+              200: "#F5DADA",
+              300: "#E9BFC2",
+              500: "#C99095",
+            },
+
+            lavender: {
+              50: "#FAF9FD",
+              100: "#F0EDF8",
+              200: "#E3DDF1",
+              300: "#CFC5E8",
+              500: "#8B80AA",
+            },
+
+            peach: {
+              50: "#FFF9F3",
+              100: "#FBEBDD",
+              200: "#F5D7C0",
+              500: "#C99572",
+            },
+
+            text: {
+              main: "#3E3A3A",
+              soft: "#706A6A",
+              muted: "#979090",
+            }
+          },
+
+          boxShadow: {
+            soft: "0 8px 30px rgba(70, 60, 60, 0.07)",
+            card: "0 4px 18px rgba(70, 60, 60, 0.05)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+      background: #fcfaf7;
+      color: #3e3a3a;
+    }
+
+    .option-card {
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    .option-card.selected {
+      border-color: #9dbeaa;
+      background: #f3f8f5;
+      box-shadow:
+        0 8px 25px rgba(100, 130, 110, 0.09);
+    }
+
+    .radio {
+      transition: all 0.2s ease;
+    }
+
+    .option-card.selected .radio {
+      border-color: #7fa58d;
+      background: #7fa58d;
+      box-shadow:
+        inset 0 0 0 4px #f3f8f5;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+    }
+
+    .required::after {
+      content: " *";
+      color: #c99095;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23706A6A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 17px;
+    }
+  </style>
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EY6PJWCLDV"></script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag('js', new Date());
+
+  gtag('config', 'G-EY6PJWCLDV');
+</script>
+
+<body class="min-h-screen bg-cream">
+
+  <main class="w-full max-w-xl mx-auto px-5 py-7 sm:py-10">
+
+    <!-- HEADER -->
+
+    <header class="mb-8">
+
+      <div class="flex items-center gap-4 sm:gap-5 text-left">
+
+        <div
+          class="w-24 h-24 sm:w-28 sm:h-28 rounded-full
+                 overflow-hidden shrink-0 bg-sage-100"
+        >
+          <img
+            src="../img/hero.webp"
+            alt="Dra. Verónica A. Dubois"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="min-w-0">
+
+          <h2 class="text-lg sm:text-xl leading-tight font-semibold tracking-tight">
+            Dra. Od. Verónica A. Dubois
+          </h2>
+
+          <p class="mt-1 text-sm leading-5 text-text-soft">
+            Coach en salud integrativa y estilo de vida
+          </p>
+        </div>
+
+      </div>
+<hr class="my-6 border-gray-200" />
+      <h1
+  class="mt-6 text-center text-[27px] leading-tight
+         font-semibold tracking-tight"
+>
+  ¡Te damos la bienvenida! 💚
+</h1>
+
+    </header>
+
+
+    <!-- PROGRESO -->
+
+    <div class="flex items-center gap-2 mb-8">
+
+      <div
+        id="progress-1"
+        class="h-1.5 flex-1 rounded-full
+               bg-sage-300 transition-all"
+      ></div>
+
+      <div
+        id="progress-2"
+        class="h-1.5 flex-1 rounded-full
+               bg-gray-200 transition-all"
+      ></div>
+
+      <div
+        id="progress-3"
+        class="h-1.5 flex-1 rounded-full
+               bg-gray-200 transition-all"
+      ></div>
+
+    </div>
+
+
+    <!-- ======================================================
+         PASO 1
+    ======================================================= -->
+
+    <section id="step-1">
+
+      <div class="mb-5">
+
+        <span
+          class="text-[11px] font-bold uppercase
+                 tracking-[0.16em] text-text-muted"
+        >
+          Paso 1 de 3
+        </span>
+
+      </div>
+
+      <div
+        class="rounded-2xl bg-lavender-50
+               border border-lavender-200
+               p-5 fade-in"
+      >
+
+        <h2 class="text-xl font-semibold">
+          ¿Qué analizamos en nuestro encuentro virtual?
+        </h2>
+
+        <p class="mt-3 text-sm text-text-soft leading-6">
+          Un abordaje desde la psiconeuroinmunología (PNI), la biología celular y la salud integrativa.
+        </p>
+
+        <ul class="mt-5 space-y-4">
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">🌱</span>
+            <span>Analizamos tus hábitos, digestión, metabolismo, alimentación, estrés, calidad del sueño, inmunidad, microbiota y ritmos biológicos para ir al origen real de tus síntomas.</span>
+          </li>
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">🔎</span>
+            <span>Evaluamos tus análisis de laboratorio, estudios médicos y odontológicos, suplementos o la medicación que tomás con mirada crítica y científica.</span>
+          </li>
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">🦷</span>
+            <span>Integramos el eslabón que nadie mira: cómo tu boca impacta de lleno en tu salud sistémica general.</span>
+          </li>
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">🧠</span>
+            <span>Conectamos tus antecedentes, tus objetivos y la raíz de lo que te pasa para diseñar una estrategia que se adapte a vos y respete tu fisiología y biología.</span>
+          </li>
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">🔍</span>
+            <span>Revisamos diagnósticos o tratamientos previos con los que no resuenes para darte una perspectiva fresca y basada en las biociencias más actuales.</span>
+          </li>
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">🤝</span>
+            <span>Un espacio seguro para resolver dudas, desaprender mitos y entender cómo funciona verdaderamente tu cuerpo.</span>
+          </li>
+
+          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
+            <span class="shrink-0" aria-hidden="true">📋</span>
+            <span><strong class="text-text-main">Plan de acción a tu medida:</strong> Te llevarás un paso a paso claro, sostenible y 100% compatible con tu estilo de vida.</span>
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- CONTINUAR -->
+
+      <button
+        id="continue-step-1"
+        type="button"
+        onclick="goToStep2()"
+        class="w-full mt-5 py-4 rounded-2xl
+               bg-sage-400 text-white
+               hover:bg-sage-500
+               font-semibold text-sm
+               transition"
+      >
+        Continuar
+      </button>
+
+    </section>
+
+
+    <!-- ======================================================
+         PASO 2
+    ======================================================= -->
+
+    <section
+      id="step-2"
+      class="hidden fade-in"
+    >
+
+      <div class="mb-6">
+
+        <span
+          class="text-[11px] font-bold uppercase
+                 tracking-[0.16em] text-text-muted"
+        >
+          Paso 2 de 3
+        </span>
+
+        <h2 class="text-xl font-semibold mt-1">
+          Tus datos
+        </h2>
+
+        <p
+          class="text-sm text-text-soft
+                 mt-2 leading-5"
+        >
+          Completá tus datos y tus preferencias para la consulta virtual.
+        </p>
+
+      </div>
+
+
+      <!-- DATOS -->
+
+      <div
+        class="bg-white rounded-2xl p-5
+               border border-gray-100
+               shadow-card"
+      >
+
+        <div class="mb-5">
+
+          <label
+            for="nombre"
+            class="required block text-sm
+                   font-medium mb-2"
+          >
+            Nombre y apellido
+          </label>
+
+          <input
+            id="nombre"
+            type="text"
+            required
+            placeholder="Ej. María González"
+            class="w-full px-4 py-3.5
+                   rounded-xl
+                   border border-gray-200
+                   bg-white text-sm
+                   transition
+                   focus:border-sage-400
+                   focus:ring-4
+                   focus:ring-sage-100"
+          />
+
+        </div>
+
+
+        <div>
+
+          <label
+            for="telefono"
+            class="required block text-sm
+                   font-medium mb-2"
+          >
+            Número de WhatsApp
+          </label>
+
+          <input
+            id="telefono"
+            type="tel"
+            required
+            placeholder="Ej. 223 555 1234"
+            class="w-full px-4 py-3.5
+                   rounded-xl
+                   border border-gray-200
+                   bg-white text-sm
+                   transition
+                   focus:border-sage-400
+                   focus:ring-4
+                   focus:ring-sage-100"
+          />
+
+        </div>
+
+        <div
+          id="virtual-preference-section"
+          class="mt-5"
+        >
+
+          <label
+            for="virtual-preference"
+            class="block text-sm
+                   font-medium mb-2"
+          >
+            Indicá días y horarios de preferencia
+          </label>
+
+          <textarea
+            id="virtual-preference"
+            rows="2"
+            placeholder="Ej. lunes por la mañana o martes después de las 15"
+            class="w-full px-4 py-3.5
+                   rounded-xl
+                   border border-gray-200
+                   bg-white text-sm
+                   resize-y transition
+                   focus:border-sage-400
+                   focus:ring-4
+                   focus:ring-sage-100"
+          ></textarea>
+
+<div
+        class="mt-4 flex items-center gap-3
+               rounded-2xl bg-sage-50
+               border border-sage-200 p-4"
+      >
+        <span class="text-xl" aria-hidden="true">📅</span>
+        <p class="text-sm font-semibold text-text-main">
+          Horarios disponibles: lunes a sábados, de 8 a 20 hs. Duración de la sesión: 1 hora. El día y horario final se coordinará según disponibilidad.
+        </p>
+      </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- INFORMACIÓN VIRTUAL -->
+
+      <div
+        id="virtual-schedule-info"
+        class="hidden mt-5 rounded-2xl
+               bg-lavender-50
+               border border-lavender-200
+               p-5"
+      >
+
+        <div class="flex items-start gap-3">
+
+          <div
+            class="w-9 h-9 rounded-xl bg-white
+                   flex items-center
+                   justify-center shrink-0"
+          >
+            💻
+          </div>
+
+          <div>
+
+            <h3 class="font-semibold text-sm">
+              Consulta virtual
+            </h3>
+
+            <p
+              class="mt-2 text-sm
+                     text-text-soft
+                     leading-6"
+            >
+              Una vez realizada la reserva,
+              se coordinará la consulta virtual
+              y se enviarán los datos necesarios
+              para la videollamada.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- MOTIVO -->
+
+      <div
+        class="bg-white rounded-2xl p-5
+               border border-gray-100
+               shadow-card mt-5"
+      >
+
+        <label
+          for="motivo"
+          class="required block text-sm
+                 font-medium mb-2"
+        >
+          ¿Cuál es el motivo principal de tu consulta?
+        </label>
+
+        <p
+          class="text-xs text-text-muted mb-3"
+        >
+          Contanos brevemente qué te gustaría consultar.
+        </p>
+
+        <textarea
+          id="motivo"
+          rows="5"
+          required
+          placeholder="Escribí tu respuesta..."
+          class="w-full px-4 py-3.5
+                 rounded-xl
+                 border border-gray-200
+                 bg-white text-sm
+                 resize-none transition
+                 focus:border-sage-400
+                 focus:ring-4
+                 focus:ring-sage-100"
+        ></textarea>
+
+      </div>
+
+
+      <!-- RESUMEN -->
+
+      <div
+        class="mt-5 rounded-2xl
+               bg-sage-50
+               border border-sage-200
+               p-5"
+      >
+
+        <div
+          class="flex items-center gap-3 mb-4"
+        >
+
+          <div
+            class="w-9 h-9 rounded-xl
+                   bg-white
+                   flex items-center justify-center"
+          >
+            📋
+          </div>
+
+          <div>
+
+            <h3 class="font-semibold text-sm">
+              Resumen de tu solicitud
+            </h3>
+
+            <p
+              class="text-xs text-text-muted"
+            >
+              Revisá que la información sea correcta.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="space-y-3 text-sm">
+
+          <div
+            class="flex items-center gap-3
+                   rounded-xl bg-white
+                   border border-lavender-200
+                   px-4 py-3"
+          >
+            <span class="text-xl" aria-hidden="true">⏱️</span>
+            <span class="font-semibold text-text-main">
+              Duración de la sesión: 1 hora
+            </span>
+          </div>
+
+          <div
+            class="pt-3 mt-1
+                   border-t border-sage-200
+                   flex justify-between gap-4"
+          >
+
+            <span class="text-text-muted">
+              Total a abonar para reservar
+            </span>
+
+            <span
+              id="summary-reservation"
+              class="font-semibold
+                     text-sage-600 text-right"
+            >
+              -
+            </span>
+
+          </div>
+
+        </div>
+
+        <p
+          class="mt-4 rounded-xl bg-white
+                 border border-sage-200 p-4
+                 text-sm text-text-soft leading-6"
+        >
+          Para reservar, se debe abonar la totalidad de la sesión ($50.000).
+          Una vez realizado el pago, enviá el comprobante por WhatsApp.
+        </p>
+
+      </div>
+
+
+      <!-- WHATSAPP -->
+
+      <button
+        type="button"
+        onclick="sendToWhatsapp()"
+        class="w-full mt-5 py-4
+               rounded-2xl
+               bg-[#7FA58D]
+               text-white
+               font-semibold text-sm
+               shadow-sm
+               hover:bg-[#6F967E]
+               active:scale-[0.99]
+               transition
+               flex items-center
+               justify-center gap-2"
+      >
+
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-9 8.5
+               8.5 8.5 0 0 1-3.8-.9L3 20l.9-4.9
+               A8.5 8.5 0 1 1 21 11.5Z"
+          />
+
+          <path
+            d="M8.5 8.5c.3-.6.6-.6 1-.6h.4
+               c.2 0 .4.1.5.4l.7 1.7
+               c.1.2 0 .4.1.6l-.5.6
+               c-.1.2-.1.4 0 .5.3.6
+               1.1 1.7 2.2 2.2.2.1.4.1.5-.1
+               l.7-.8c.2-.2.4-.2.6-.1l1.7.8
+               c.2.1.3.5.5.5.9
+               v.4c0 .4-.2.7-.6.9
+               -.5.3-1.3.5-2.1.3
+               -1.1-.3-2.3-1-3.5-2.1
+               -1-.9-1.8-2-2.2-2.9
+               -.4-.8-.4-1.6-.1-2.3Z"
+          />
+
+        </svg>
+
+        Solicitar turno por WhatsApp
+
+      </button>
+
+
+      <!-- VOLVER -->
+
+      <button
+        type="button"
+        onclick="goBackToStep1()"
+        class="w-full mt-2 py-3
+               rounded-2xl
+               text-text-soft
+               font-medium text-sm
+               hover:bg-gray-100
+               transition"
+      >
+        ← Volver
+      </button>
+
+    </section>
+
+
+    <!-- ======================================================
+         PASO 3
+    ======================================================= -->
+
+    <section
+      id="step-3"
+      class="hidden fade-in"
+    >
+
+      <div class="text-center py-8">
+
+        <div
+          class="mx-auto w-16 h-16
+                 rounded-full
+                 bg-sage-100
+                 flex items-center
+                 justify-center
+                 text-2xl mb-5"
+        >
+          ✓
+        </div>
+
+        <h2 class="text-xl font-semibold">
+          ¡Solicitud preparada!
+        </h2>
+
+        <p
+          class="text-sm text-text-soft
+                 mt-3 leading-6"
+        >
+          Se abrirá WhatsApp con toda la información
+          de tu solicitud para que puedas enviarla
+          a la clínica.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer
+      class="text-center mt-10 pb-5"
+    >
+
+      <p
+        class="text-[11px] text-gray-400
+               leading-5"
+      >
+        La solicitud será enviada por WhatsApp.
+        La confirmación del turno queda sujeta
+        a disponibilidad.
+      </p>
+
+    </footer>
+
+  </main>
+
+
+  <!-- ========================================================
+       JAVASCRIPT
+  ========================================================= -->
+
+  <script>
+
+    /*
+    ============================================================
+    CONFIGURACIÓN
+    ============================================================
+    */
+
+    const CLINICA_WHATSAPP = "5492236662804";
+
+
+    /*
+    ============================================================
+    ESTADO
+    ============================================================
+    */
+
+    let modality = "virtual";
+
+
+    /*
+    ============================================================
+    IR AL PASO 2
+    ============================================================
+    */
+
+    function goToStep2() {
+
+      if (modality !== "virtual") {
+        return;
+      }
+
+      document
+        .getElementById("step-1")
+        .classList.add("hidden");
+
+      document
+        .getElementById("step-2")
+        .classList.remove("hidden");
+
+      updateSummary();
+      setProgress(2);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /*
+    ============================================================
+    VOLVER AL PASO 1
+    ============================================================
+    */
+
+    function goBackToStep1() {
+
+      document
+        .getElementById("step-2")
+        .classList.add("hidden");
+
+
+      document
+        .getElementById("step-1")
+        .classList.remove("hidden");
+
+
+      setProgress(1);
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /*
+    ============================================================
+    VALIDAR
+    ============================================================
+    */
+
+    function validateForm() {
+
+      updateSummary();
+
+    }
+
+
+    /*
+    ============================================================
+    ACTUALIZAR RESUMEN
+    ============================================================
+    */
+
+    function updateSummary() {
+
+      document
+        .getElementById("summary-reservation")
+        .textContent = "$50.000";
+
+    }
+
+
+    /*
+    ============================================================
+    ENVIAR A WHATSAPP
+    ============================================================
+    */
+
+    function sendToWhatsapp() {
+
+      const nombre =
+        document
+          .getElementById("nombre")
+          .value
+          .trim();
+
+      const telefono =
+        document
+          .getElementById("telefono")
+          .value
+          .trim();
+
+      const motivo =
+        document
+          .getElementById("motivo")
+          .value
+          .trim();
+
+      const preferenciaVirtual =
+        document
+          .getElementById("virtual-preference")
+          .value
+          .trim();
+
+      if (!nombre || !telefono || !motivo) {
+        alert(
+          "Por favor completá todos los campos obligatorios."
+        );
+        return;
+      }
+
+      const mensaje =
+
+`Hola! Quiero reservar mi sesión.
+
+*SOLICITUD DE SESIÓN*
+
+*Preferencia de días y horarios:*
+${preferenciaVirtual || "A coordinar"}
+
+*Nombre y apellido:*
+${nombre}
+
+*WhatsApp:*
+${telefono}
+
+*Motivo de consulta:*
+${motivo}
+`;
+
+      const whatsappURL =
+        "https://wa.me/" +
+        CLINICA_WHATSAPP +
+        "?text=" +
+        encodeURIComponent(mensaje);
+
+      document
+        .getElementById("step-2")
+        .classList.add("hidden");
+
+      document
+        .getElementById("step-3")
+        .classList.remove("hidden");
+
+      setProgress(3);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      setTimeout(() => {
+        window.open(whatsappURL, "_blank");
+      }, 300);
+
+    }
+
+
+    /*
+    ============================================================
+    PROGRESO
+    ============================================================
+    */
+
+    function setProgress(step) {
+
+      const progress1 =
+        document.getElementById(
+          "progress-1"
+        );
+
+
+      const progress2 =
+        document.getElementById(
+          "progress-2"
+        );
+
+
+      const progress3 =
+        document.getElementById(
+          "progress-3"
+        );
+
+
+      [
+        progress1,
+        progress2,
+        progress3
+      ].forEach(
+        element => {
+
+          element.classList.remove(
+            "bg-sage-300"
+          );
+
+          element.classList.add(
+            "bg-gray-200"
+          );
+
+        }
+      );
+
+
+      if (step >= 1) {
+
+        progress1.classList.remove(
+          "bg-gray-200"
+        );
+
+        progress1.classList.add(
+          "bg-sage-300"
+        );
+
+      }
+
+
+      if (step >= 2) {
+
+        progress2.classList.remove(
+          "bg-gray-200"
+        );
+
+        progress2.classList.add(
+          "bg-sage-300"
+        );
+
+      }
+
+
+      if (step >= 3) {
+
+        progress3.classList.remove(
+          "bg-gray-200"
+        );
+
+        progress3.classList.add(
+          "bg-sage-300"
+        );
+
+      }
+
+    }
+
+
+    /*
+    ============================================================
+    EVENTOS
+    ============================================================
+    */
+
+    document
+      .getElementById("nombre")
+      .addEventListener(
+        "input",
+        validateForm
+      );
+
+
+    document
+      .getElementById("telefono")
+      .addEventListener(
+        "input",
+        validateForm
+      );
+
+
+    document
+      .getElementById("motivo")
+      .addEventListener(
+        "input",
+        validateForm
+      );
+
+
+    /*
+    ============================================================
+    INICIALIZACIÓN
+    ============================================================
+    */
+
+    setProgress(1);
+
+  </script>
+
+</body>
+</html>

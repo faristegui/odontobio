@@ -1,1106 +1,388 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
-  />
-
-  <title>Solicitar sesión virtual | Salud integrativa</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FCFAF5">
+  <title>Sesión virtual de salud integrativa | Dra. Od. Verónica A. Dubois</title>
+  <meta name="description" content="Un espacio de orientación en salud integrativa que conecta salud bucal, sistema nervioso, inmunidad, metabolismo y estilo de vida.">
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: "#FCFAF7",
-
-            sage: {
-              50: "#F3F8F5",
-              100: "#E6F0EA",
-              200: "#D4E5DA",
-              300: "#B9D4C2",
-              400: "#9DBEAA",
-              500: "#7FA58D",
-              600: "#688D76",
-            },
-
-            blush: {
-              50: "#FFF8F8",
-              100: "#FBEAEA",
-              200: "#F5DADA",
-              300: "#E9BFC2",
-              500: "#C99095",
-            },
-
-            lavender: {
-              50: "#FAF9FD",
-              100: "#F0EDF8",
-              200: "#E3DDF1",
-              300: "#CFC5E8",
-              500: "#8B80AA",
-            },
-
-            peach: {
-              50: "#FFF9F3",
-              100: "#FBEBDD",
-              200: "#F5D7C0",
-              500: "#C99572",
-            },
-
-            text: {
-              main: "#3E3A3A",
-              soft: "#706A6A",
-              muted: "#979090",
-            }
+            cream: "#F8F4ED",
+            sage: {50:"#F3F7F3",100:"#E8F0E9",200:"#D7E4D9",300:"#BFD2C2",400:"#9DBEAA",500:"#7F9C8C",600:"#668271",700:"#4F695A"},
+            lavender: {50:"#F8F6FC",100:"#F0EDF8",200:"#E3DDF1",300:"#CFC5E8",500:"#8B80AA"},
+            butter: {50:"#FFFDF4",100:"#FAF2D5",200:"#F5E8AE",400:"#E8D486"},
+            terra: {50:"#FCF5F1",100:"#F4E2D8",200:"#E8C8B8",400:"#D39A7D",500:"#C88768",600:"#A96C51"},
+            ink: {main:"#3E3A3A",soft:"#706A6A",muted:"#918A88"}
           },
-
           boxShadow: {
-            soft: "0 8px 30px rgba(70, 60, 60, 0.07)",
-            card: "0 4px 18px rgba(70, 60, 60, 0.05)"
-          }
+            soft:"0 12px 35px rgba(62,58,58,.07)",
+            card:"0 5px 20px rgba(62,58,58,.05)"
+          },
+          fontFamily: { sans:["Manrope","ui-sans-serif","system-ui","sans-serif"] }
         }
       }
     }
   </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-
-      background: #fcfaf7;
-      color: #3e3a3a;
-    }
-
-    .option-card {
-      transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .option-card:active {
-      transform: scale(0.99);
-    }
-
-    .option-card.selected {
-      border-color: #9dbeaa;
-      background: #f3f8f5;
-      box-shadow:
-        0 8px 25px rgba(100, 130, 110, 0.09);
-    }
-
-    .radio {
-      transition: all 0.2s ease;
-    }
-
-    .option-card.selected .radio {
-      border-color: #7fa58d;
-      background: #7fa58d;
-      box-shadow:
-        inset 0 0 0 4px #f3f8f5;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.3s ease forwards;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-    }
-
-    .required::after {
-      content: " *";
-      color: #c99095;
-    }
-
-    select {
-      appearance: none;
-      -webkit-appearance: none;
-
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23706A6A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      background-size: 17px;
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:Manrope,Arial,sans-serif;background:#F8F4ED;color:#3E3A3A}
+    h1,h2,.serif{font-family:"Playfair Display",Georgia,serif}
+    .eyebrow{letter-spacing:.16em}
+    .photo-placeholder{position:relative;min-height:220px;background:#7F9C8C;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;border-radius:1.5rem;overflow:hidden;isolation:isolate;box-shadow:0 12px 30px rgba(62,58,58,.13)}
+    .photo-placeholder img{position:absolute;inset:0;width:100%;height:100%;min-height:220px;object-fit:cover;z-index:-2}
+    .photo-placeholder::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,45,38,.08) 15%,rgba(35,45,38,.48) 100%);z-index:-1}
+    .photo-caption{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+    .soft-card{border:1px solid rgba(125,150,130,.18);box-shadow:0 5px 20px rgba(62,58,58,.045)}
+    .faq summary{list-style:none;cursor:pointer}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"+";font-size:1.4rem;color:#668271;line-height:1}
+    .faq[open] summary::after{content:"−"}
+    .faq[open] .faq-answer{animation:fade .22s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    input:focus,textarea:focus,select:focus{outline:3px solid rgba(157,190,170,.28);border-color:#7F9C8C}
+    .check-card:has(input:checked){background:#F3F7F3;border-color:#9DBEAA}
+    .btn{transition:transform .18s ease,background .18s ease}
+    .btn:active{transform:scale(.99)}
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EY6PJWCLDV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EY6PJWCLDV');
+  </script>
 </head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EY6PJWCLDV"></script>
-
-<script>
-  window.dataLayer = window.dataLayer || [];
-
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-
-  gtag('js', new Date());
-
-  gtag('config', 'G-EY6PJWCLDV');
-</script>
-
-<body class="min-h-screen bg-cream">
-
-  <main class="w-full max-w-xl mx-auto px-5 py-7 sm:py-10">
-
-    <!-- HEADER -->
-
-    <header class="mb-8">
-
-      <div class="flex items-center gap-4 sm:gap-5 text-left">
-
-        <div
-          class="w-24 h-24 sm:w-28 sm:h-28 rounded-full
-                 overflow-hidden shrink-0 bg-sage-100"
-        >
-          <img
-            src="../img/hero.webp"
-            alt="Dra. Verónica A. Dubois"
-            class="w-full h-full object-cover"
-          />
+<body class="min-h-screen">
+  <header class="px-5 pt-7 pb-5 sm:pt-8 sm:pb-6 bg-sage-100 border-b border-sage-200 shadow-sm">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-full bg-sage-100 overflow-hidden shrink-0">
+          <!-- Reemplazá la ruta por tu foto profesional -->
+          <img src="../img/hero.webp" alt="Dra. Verónica A. Dubois" class="w-full h-full object-cover">
         </div>
-
         <div class="min-w-0">
-
-          <h2 class="text-lg sm:text-xl leading-tight font-semibold tracking-tight">
-            Dra. Od. Verónica A. Dubois
-          </h2>
-
-          <p class="mt-1 text-sm leading-5 text-text-soft">
-            Coach en salud integrativa y estilo de vida
-          </p>
+          <p class="font-bold text-sm sm:text-base leading-tight">Dra. Od. Verónica A. Dubois</p>
+          <p class="text-xs sm:text-sm text-ink-soft mt-1">Salud integrativa</p>
         </div>
-
-      </div>
-<hr class="my-6 border-gray-200" />
-      <h1
-  class="mt-6 text-center text-[27px] leading-tight
-         font-semibold tracking-tight"
->
-  ¡Te damos la bienvenida! 💚
-</h1>
-
-    </header>
-
-
-    <!-- PROGRESO -->
-
-    <div class="flex items-center gap-2 mb-8">
-
-      <div
-        id="progress-1"
-        class="h-1.5 flex-1 rounded-full
-               bg-sage-300 transition-all"
-      ></div>
-
-      <div
-        id="progress-2"
-        class="h-1.5 flex-1 rounded-full
-               bg-gray-200 transition-all"
-      ></div>
-
-      <div
-        id="progress-3"
-        class="h-1.5 flex-1 rounded-full
-               bg-gray-200 transition-all"
-      ></div>
-
+      </a>
+      <a href="#solicitud" class="hidden sm:inline-flex rounded-full bg-sage-500 hover:bg-sage-600 text-white px-5 py-3 text-sm font-bold btn">Solicitar sesión</a>
     </div>
+  </header>
 
-
-    <!-- ======================================================
-         PASO 1
-    ======================================================= -->
-
-    <section id="step-1">
-
-      <div class="mb-5">
-
-        <span
-          class="text-[11px] font-bold uppercase
-                 tracking-[0.16em] text-text-muted"
-        >
-          Paso 1 de 3
-        </span>
-
+  <main id="inicio">
+    <!-- BIENVENIDA -->
+    <section class="px-5 pt-12 pb-14 sm:pt-20 sm:pb-20">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-center eyebrow uppercase text-xs font-extrabold text-sage-600 mb-5">Salud integrativa · PNI · Biomedicina · estilo de vida  <br> salud bucal</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl leading-[1.12] font-semibold">Tu salud merece una <span class="text-sage-600 italic">mirada diferente.</span></h1>
+          <p class="mt-6 text-base sm:text-lg leading-8 text-ink-soft max-w-xl">Una invitación a conectar las piezas de tu salud. Tu boca, tu intestino, tus hormonas, tu sistema nervioso, tu inmunidad, tus emociones, tu alimentación y tu estilo de vida forman parte de una misma historia.</p>
+          <p class="mt-4 font-semibold text-sage-700">Vamos a explorarla juntas. 💚</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#sesion" class="btn rounded-full bg-sage-500 hover:bg-sage-600 text-white px-6 py-3.5 font-bold text-sm">Conocé cómo es el encuentro</a>
+            <a href="#preguntas" class="btn rounded-full border border-sage-300 text-sage-700 px-6 py-3.5 font-bold text-sm hover:bg-sage-100">Preguntas frecuentes</a>
+          </div>
+        </div>
+        <div class="photo-placeholder min-h-[300px] md:min-h-[390px]">
+          <!-- Imagen genérica de bienestar: podés reemplazar la URL por tu fotografía -->
+          <img src="../img/bienestar.jpg" alt="Persona disfrutando de un momento de bienestar y calma">
+          <div class="photo-caption relative z-10 p-8">
+            <div class="text-4xl mb-3">🌿</div>
+            <p class="font-bold text-lg">Una mirada integral de tu bienestar</p>
+            <p class="text-sm mt-2 text-white/90">Cuerpo, mente y hábitos en conexión</p>
+          </div>
+        </div>
       </div>
-
-      <div
-        class="rounded-2xl bg-lavender-50
-               border border-lavender-200
-               p-5 fade-in"
-      >
-
-        <h2 class="text-xl font-semibold">
-          ¿Qué analizamos en nuestro encuentro virtual?
-        </h2>
-
-        <p class="mt-3 text-sm text-text-soft leading-6">
-          Un abordaje desde la psiconeuroinmunología (PNI), la biología celular y la salud integrativa.
-        </p>
-
-        <ul class="mt-5 space-y-4">
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">🌱</span>
-            <span>Analizamos tus hábitos, digestión, metabolismo, alimentación, estrés, calidad del sueño, inmunidad, microbiota y ritmos biológicos para ir al origen real de tus síntomas.</span>
-          </li>
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">🔎</span>
-            <span>Evaluamos tus análisis de laboratorio, estudios médicos y odontológicos, suplementos o la medicación que tomás con mirada crítica y científica.</span>
-          </li>
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">🦷</span>
-            <span>Integramos el eslabón que nadie mira: cómo tu boca impacta de lleno en tu salud sistémica general.</span>
-          </li>
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">🧠</span>
-            <span>Conectamos tus antecedentes, tus objetivos y la raíz de lo que te pasa para diseñar una estrategia que se adapte a vos y respete tu fisiología y biología.</span>
-          </li>
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">🔍</span>
-            <span>Revisamos diagnósticos o tratamientos previos con los que no resuenes para darte una perspectiva fresca y basada en las biociencias más actuales.</span>
-          </li>
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">🤝</span>
-            <span>Un espacio seguro para resolver dudas, desaprender mitos y entender cómo funciona verdaderamente tu cuerpo.</span>
-          </li>
-
-          <li class="flex items-start gap-3 text-sm text-text-soft leading-6">
-            <span class="shrink-0" aria-hidden="true">📋</span>
-            <span><strong class="text-text-main">Plan de acción a tu medida:</strong> Te llevarás un paso a paso claro, sostenible y 100% compatible con tu estilo de vida.</span>
-          </li>
-
-        </ul>
-
-      </div>
-
-
-      <!-- CONTINUAR -->
-
-      <button
-        id="continue-step-1"
-        type="button"
-        onclick="goToStep2()"
-        class="w-full mt-5 py-4 rounded-2xl
-               bg-sage-400 text-white
-               hover:bg-sage-500
-               font-semibold text-sm
-               transition"
-      >
-        Continuar
-      </button>
-
     </section>
 
-
-    <!-- ======================================================
-         PASO 2
-    ======================================================= -->
-
-    <section
-      id="step-2"
-      class="hidden fade-in"
-    >
-
-      <div class="mb-6">
-
-        <span
-          class="text-[11px] font-bold uppercase
-                 tracking-[0.16em] text-text-muted"
-        >
-          Paso 2 de 3
-        </span>
-
-        <h2 class="text-xl font-semibold mt-1">
-          Tus datos
-        </h2>
-
-        <p
-          class="text-sm text-text-soft
-                 mt-2 leading-5"
-        >
-          Completá tus datos y tus preferencias para la consulta virtual.
-        </p>
-
-      </div>
-
-
-      <!-- DATOS -->
-
-      <div
-        class="bg-white rounded-2xl p-5
-               border border-gray-100
-               shadow-card"
-      >
-
-        <div class="mb-5">
-
-          <label
-            for="nombre"
-            class="required block text-sm
-                   font-medium mb-2"
-          >
-            Nombre y apellido
-          </label>
-
-          <input
-            id="nombre"
-            type="text"
-            required
-            placeholder="Ej. María González"
-            class="w-full px-4 py-3.5
-                   rounded-xl
-                   border border-gray-200
-                   bg-white text-sm
-                   transition
-                   focus:border-sage-400
-                   focus:ring-4
-                   focus:ring-sage-100"
-          />
-
+    <!-- DIFERENCIAL -->
+    <section class="px-5 py-16 bg-lavender-200/75">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="eyebrow uppercase text-xs font-extrabold text-lavender-500 mb-4">Una propuesta diferente</p>
+        <h2 class="text-3xl sm:text-4xl leading-tight">Esto NO es una consulta médica u odontológica convencional.</h2>
+        <p class="mt-6 text-ink-soft leading-8 text-base sm:text-lg">Es un encuentro de orientación en salud integrativa en el que abordamos tu bienestar desde una perspectiva amplia, personalizada y basada en las biociencias.</p>
+        <p class="mt-4 text-ink-soft leading-8">No nos quedamos únicamente con un síntoma. Exploramos las conexiones entre los distintos sistemas de tu organismo para comprender qué factores podrían estar influyendo en lo que te sucede.</p>
+        <div class="grid sm:grid-cols-2 gap-4 mt-9 text-left">
+          <div class="bg-white/80 rounded-2xl p-5 soft-card"><span class="text-2xl">🧬</span><h3 class="font-bold mt-3">Una mirada integradora</h3><p class="text-sm text-ink-soft leading-6 mt-2">Salud bucal, metabolismo, digestión, sistema nervioso, inmunidad, alimentación, descanso y hábitos cotidianos.</p></div>
+          <div class="bg-white/80 rounded-2xl p-5 soft-card"><span class="text-2xl">🌱</span><h3 class="font-bold mt-3">Un abordaje personalizado</h3><p class="text-sm text-ink-soft leading-6 mt-2">Tu historia es única. Construimos una hoja de ruta que contemple tu contexto, tus objetivos y tus posibilidades.</p></div>
         </div>
+        <p class="mt-8 font-semibold text-sage-700 text-lg">Somos el primer espacio de salud integrativa que aborda también tu salud bucal.</p>
+        <p class="mt-3 text-xs leading-6 text-ink-muted max-w-3xl mx-auto">En la medicina funcional e integrativa solemos mirar el cuerpo como un todo, pero casi siempre dejamos la boca de lado. Hoy sabemos que el origen de muchos desequilibrios empieza justo ahí. No hay sanación real y profunda si olvidamos mirar nuestra boca..</p>
+      </div>
+    </section>
 
+    <!-- PARA QUIEN -->
+    <section class="px-5 py-16">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="eyebrow uppercase text-xs font-extrabold text-sage-600 mb-4">Antes de reservar</p>
+          <h2 class="text-3xl sm:text-4xl">¿Este espacio es para vos?</h2>
+          <p class="text-ink-soft mt-4 leading-7">Quiero que sepas qué podés esperar de este encuentro y si esta forma de trabajar se alinea con lo que estás buscando.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="rounded-3xl bg-sage-100 border border-sage-200 p-7">
+            <div class="text-3xl">💚</div><h3 class="text-xl font-bold mt-3">Este espacio es para vos si…</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-6 text-ink-soft">
+              <li>✓ Estás lista para comprometerte con tu bienestar de manera integral.</li>
+              <li>✓ No buscás soluciones rápidas e inespecíficas, sino comprender mejor tu salud y construir cambios sostenibles.</li>
+              <li>✓ Sentís que algo no está bien, pero todavía no encontraste una explicación que contemple todas las piezas.</li>
+              <li>✓ Querés explorar posibles factores relacionados con el origen y mantenimiento de tus síntomas.</li>
+              <li>✓ Hace tiempo convivís con molestias y sentís que falta una mirada más amplia.</li>
+              <li>✓ Querés comprender cómo tu salud bucal puede relacionarse con tu salud general.</li>
+              <li>✓ Estás dispuesta a involucrarte activamente en tu proceso.</li>
+              <li>✓ Valorás un abordaje personalizado, crítico y basado en evidencia científica.</li>
+            </ul>
+          </article>
+          <article class="rounded-3xl bg-terra-100 border border-terra-200 p-7">
+            <div class="text-3xl">🌸</div><h3 class="text-xl font-bold mt-3">Este espacio NO es para vos si…</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-6 text-ink-soft">
+              <li>× Buscás una solución inmediata o una fórmula mágica que resuelva todo sin involucrarte.</li>
+              <li>× Esperás recibir una lista de suplementos sin analizar tu contexto.</li>
+              <li>× Pensás que la alimentación, por sí sola, explica o resuelve todos los problemas de salud.</li>
+              <li>× No estás dispuesta a explorar tus hábitos, antecedentes y posibles factores asociados a tu bienestar.</li>
+              <li>× Buscás reemplazar tus controles médicos u odontológicos o abandonar tratamientos indicados.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SITUACIONES -->
+    <section class="px-5 py-16 bg-butter-100">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <p class="eyebrow uppercase text-xs font-extrabold text-terra-600 mb-4">¿Te sentís identificada?</p>
+          <h2 class="text-3xl sm:text-4xl">¿Sentís que algo en tu cuerpo necesita una mirada más completa?</h2>
+          <p class="mt-4 text-ink-soft leading-7">Este espacio puede ser especialmente interesante si te identificás con alguna de estas situaciones. No significa que exista una única causa: son motivos para explorar tu historia en contexto.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="bg-white rounded-2xl p-5 soft-card"><div class="text-3xl">🌙</div><h3 class="font-bold mt-3">Energía, descanso y sistema nervioso</h3><ul class="mt-3 text-sm text-ink-soft leading-6 space-y-1"><li>• Cansancio persistente o falta de energía.</li><li>• Te levantás cansada aunque hayas dormido.</li><li>• Dificultad para conciliar o mantener el sueño.</li><li>• Estrés sostenido o alerta constante.</li><li>• Ansiedad, irritabilidad o agotamiento mental.</li><li>• Respiración bucal y vías aéreas.</li></ul></article>
+          <article class="bg-white rounded-2xl p-5 soft-card"><div class="text-3xl">🥑</div><h3 class="font-bold mt-3">Salud digestiva y metabolismo</h3><ul class="mt-3 text-sm text-ink-soft leading-6 space-y-1"><li>• Hinchazón, gases o digestiones pesadas.</li><li>• Constipación o irregularidad intestinal.</li><li>• Cambios de peso o apetito.</li><li>• Alteraciones metabólicas ya identificadas.</li><li>• Querés comprender mejor tu microbiota intestinal.</li><li>• Relación de la microbiota oral y la intestinal.</li><li>• Inflamación bucal e inflamación intestinal.</li></ul></article>
+          <article class="bg-white rounded-2xl p-5 soft-card"><div class="text-3xl">🦷</div><h3 class="font-bold mt-3">Salud bucal y su conexión sistémica</h3><ul class="mt-3 text-sm text-ink-soft leading-6 space-y-1"><li>• Periodontitis o inflamación de encías.</li><li>• Sangrado gingival recurrente.</li><li>• Bruxismo, apretamiento dental o sensibilidad.</li><li>• Dolor o tensión mandibular y ATM.</li><li>• Boca seca, erosión, caries recurrentes o cambios en la saliva.</li><li>• Higiene bucal que se ajuste a tu concición</li><li>• Querés explorar la relación entre salud bucal y general.</li></ul></article>
+          <article class="bg-white rounded-2xl p-5 soft-card"><div class="text-3xl">🌷</div><h3 class="font-bold mt-3">Salud hormonal y etapas de la mujer</h3><ul class="mt-3 text-sm text-ink-soft leading-6 space-y-1"><li> <u>Relación de la salud bucal con:</u></li><li>• Si estás buscando un embarazo o estás embarazada.</li><li>• Síntomas asociados al ciclo menstrual.</li><li>• SOP o endometriosis ya diagnosticados.</li><li>• Perimenopausia o menopausia.</li><li>• Cambios de energía, descanso o bienestar a lo largo del ciclo.</li></ul></article>
+          <article class="bg-white rounded-2xl p-5 soft-card"><div class="text-3xl">🛡️</div><h3 class="font-bold mt-3">Inmunidad e inflamación</h3><ul class="mt-3 text-sm text-ink-soft leading-6 space-y-1"><li>• Vivís con una condición autoinmune.</li><li>• Tenés antecedentes de procesos inflamatorios persistentes.</li><li>• Alergias o manifestaciones de hipersensibilidad.</li><li>• Infecciones o molestias recurrentes.</li><li>• Querés comprender la interacción entre inmunidad, boca, intestino, emociones y hábitos.</li></ul></article>
+          <article class="bg-white rounded-2xl p-5 soft-card"><div class="text-3xl">🔎</div><h3 class="font-bold mt-3">Cuando sentís que falta conectar las piezas</h3><ul class="mt-3 text-sm text-ink-soft leading-6 space-y-1"><li>• Síntomas recurrentes sin una explicación clara.</li><li>• Análisis que querés comprender en contexto.</li><li>• Acumulás diagnósticos o tratamientos médicos u odontológicos y falta una mirada global.</li><li>• Querés conocer los beneficios o las alteraciones que los suplementos y la medicación que tomás provocan en tu boca.</li><li>• Buscás prevención y cuidado a largo plazo que incluya tu salud bucal.</li></ul></article>
+        </div>
+      
+      </div>
+    </section>
+
+    <!-- IMAGEN / PROCESO -->
+    <section id="sesion" class="px-5 py-16">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+        <div class="photo-placeholder min-h-[450px] relative overflow-hidden">
+  <!-- Imagen genérica de estilo de vida: reemplazá la URL por tu fotografía -->
+  <img 
+    src="../img/lab.webp" 
+    alt="Escena natural que transmite calma y bienestar"
+    class="absolute inset-0 w-full h-full object-cover object-[center_20%]"
+  >
+  <div class="photo-caption relative z-10 p-8 translate-y-14">
+    <div class="text-4xl mb-3">🍃</div>
+    <p class="font-bold text-lg">Pequeños hábitos, una mirada más amplia</p>
+    <p class="text-sm mt-2 text-white/90">Alimentación, descanso y movimiento</p>
+  </div>
+</div>
 
         <div>
-
-          <label
-            for="telefono"
-            class="required block text-sm
-                   font-medium mb-2"
-          >
-            Número de WhatsApp
-          </label>
-
-          <input
-            id="telefono"
-            type="tel"
-            required
-            placeholder="Ej. 223 555 1234"
-            class="w-full px-4 py-3.5
-                   rounded-xl
-                   border border-gray-200
-                   bg-white text-sm
-                   transition
-                   focus:border-sage-400
-                   focus:ring-4
-                   focus:ring-sage-100"
-          />
-
+          <p class="eyebrow uppercase text-xs font-extrabold text-sage-600 mb-4">Nuestro encuentro</p>
+          <h2 class="text-3xl sm:text-4xl">Una mirada que conecta lo que generalmente se evalúa por separado.</h2>
+          <p class="mt-5 text-ink-soft leading-7">Durante la sesión vamos a recorrer tu historia y los distintos aspectos que pueden relacionarse con tu bienestar:</p>
+          <ul class="mt-5 space-y-4 text-sm leading-6 text-ink-soft">
+            <li class="flex gap-3"><span class="text-xl">🌱</span><span><strong class="text-ink-main">Hábitos y estilo de vida:</strong> alimentación, movimiento, sueño, estrés y ritmos biológicos.</span></li>
+            <li class="flex gap-3"><span class="text-xl">🦷</span><span><strong class="text-ink-main">Salud bucodental:</strong> encías, microbiota oral, función masticatoria, ATM, inflamación, higiene, y antecedentes odontológicos.</span></li>
+            <li class="flex gap-3"><span class="text-xl">🧠</span><span><strong class="text-ink-main">Sistema nervioso:</strong> respuesta al estrés, descanso y regulación.</span></li>
+            <li class="flex gap-3"><span class="text-xl">🦠</span><span><strong class="text-ink-main">Salud intestinal e inmunológica:</strong> digestión, microbiota y antecedentes inflamatorios.</span></li>
+            <li class="flex gap-3"><span class="text-xl">🔬</span><span><strong class="text-ink-main">Historia clínica:</strong> estudios médicos y odontológicos, imágenes (radiografías, tomografías, resonancias y más) análisis de laboratorio, diagnósticos y tratamientos que ya recibiste, suplementos y medicacion que tomás.</span></li>
+            <li class="flex gap-3"><span class="text-xl">🤝</span><span><strong class="text-ink-main">Tu contexto personal:</strong> objetivos, prioridades, posibilidades, compromiso y desafíos cotidianos.</span></li>
+          </ul>
         </div>
-
-        <div
-          id="virtual-preference-section"
-          class="mt-5"
-        >
-
-          <label
-            for="virtual-preference"
-            class="block text-sm
-                   font-medium mb-2"
-          >
-            Indicá días y horarios de preferencia
-          </label>
-
-          <textarea
-            id="virtual-preference"
-            rows="2"
-            placeholder="Ej. lunes por la mañana o martes después de las 15"
-            class="w-full px-4 py-3.5
-                   rounded-xl
-                   border border-gray-200
-                   bg-white text-sm
-                   resize-y transition
-                   focus:border-sage-400
-                   focus:ring-4
-                   focus:ring-sage-100"
-          ></textarea>
-
-<div
-        class="mt-4 flex items-center gap-3
-               rounded-2xl bg-sage-50
-               border border-sage-200 p-4"
-      >
-        <span class="text-xl" aria-hidden="true">📅</span>
-        <p class="text-sm font-semibold text-text-main">
-          Horarios disponibles: lunes a sábados, de 8 a 20 hs. Duración de la sesión: 1 hora. El día y horario final se coordinará según disponibilidad.
-        </p>
       </div>
-
-        </div>
-
+      <div class="max-w-4xl mx-auto mt-12 rounded-3xl bg-terra-100 border border-terra-200 p-7 sm:p-9 text-center">
+        <p class="text-3xl">🧭</p><h3 class="serif text-2xl sm:text-3xl mt-3">¿Qué te llevás del primer encuentro virtual?</h3>
+        <p class="mt-4 text-ink-soft leading-7">Una perspectiva más amplia de tu historia, prioridades para ordenar los próximos pasos y una hoja de ruta personalizada de orientación, acorde a lo conversado y a tu contexto.</p>
       </div>
-
-
-      <!-- INFORMACIÓN VIRTUAL -->
-
-      <div
-        id="virtual-schedule-info"
-        class="hidden mt-5 rounded-2xl
-               bg-lavender-50
-               border border-lavender-200
-               p-5"
-      >
-
-        <div class="flex items-start gap-3">
-
-          <div
-            class="w-9 h-9 rounded-xl bg-white
-                   flex items-center
-                   justify-center shrink-0"
-          >
-            💻
-          </div>
-
-          <div>
-
-            <h3 class="font-semibold text-sm">
-              Consulta virtual
-            </h3>
-
-            <p
-              class="mt-2 text-sm
-                     text-text-soft
-                     leading-6"
-            >
-              Una vez realizada la reserva,
-              se coordinará la consulta virtual
-              y se enviarán los datos necesarios
-              para la videollamada.
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- MOTIVO -->
-
-      <div
-        class="bg-white rounded-2xl p-5
-               border border-gray-100
-               shadow-card mt-5"
-      >
-
-        <label
-          for="motivo"
-          class="required block text-sm
-                 font-medium mb-2"
-        >
-          ¿Cuál es el motivo principal de tu consulta?
-        </label>
-
-        <p
-          class="text-xs text-text-muted mb-3"
-        >
-          Contanos brevemente qué te gustaría consultar.
-        </p>
-
-        <textarea
-          id="motivo"
-          rows="5"
-          required
-          placeholder="Escribí tu respuesta..."
-          class="w-full px-4 py-3.5
-                 rounded-xl
-                 border border-gray-200
-                 bg-white text-sm
-                 resize-none transition
-                 focus:border-sage-400
-                 focus:ring-4
-                 focus:ring-sage-100"
-        ></textarea>
-
-      </div>
-
-
-      <!-- RESUMEN -->
-
-      <div
-        class="mt-5 rounded-2xl
-               bg-sage-50
-               border border-sage-200
-               p-5"
-      >
-
-        <div
-          class="flex items-center gap-3 mb-4"
-        >
-
-          <div
-            class="w-9 h-9 rounded-xl
-                   bg-white
-                   flex items-center justify-center"
-          >
-            📋
-          </div>
-
-          <div>
-
-            <h3 class="font-semibold text-sm">
-              Resumen de tu solicitud
-            </h3>
-
-            <p
-              class="text-xs text-text-muted"
-            >
-              Revisá que la información sea correcta.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <div class="space-y-3 text-sm">
-
-          <div
-            class="flex items-center gap-3
-                   rounded-xl bg-white
-                   border border-lavender-200
-                   px-4 py-3"
-          >
-            <span class="text-xl" aria-hidden="true">⏱️</span>
-            <span class="font-semibold text-text-main">
-              Duración de la sesión: 1 hora
-            </span>
-          </div>
-
-          <div
-            class="pt-3 mt-1
-                   border-t border-sage-200
-                   flex justify-between gap-4"
-          >
-
-            <span class="text-text-muted">
-              Total a abonar para reservar
-            </span>
-
-            <span
-              id="summary-reservation"
-              class="font-semibold
-                     text-sage-600 text-right"
-            >
-              -
-            </span>
-
-          </div>
-
-        </div>
-
-        <p
-          class="mt-4 rounded-xl bg-white
-                 border border-sage-200 p-4
-                 text-sm text-text-soft leading-6"
-        >
-          Para reservar, se debe abonar la totalidad de la sesión ($50.000).
-          Una vez realizado el pago, enviá el comprobante por WhatsApp.
-        </p>
-
-      </div>
-
-
-      <!-- WHATSAPP -->
-
-      <button
-        type="button"
-        onclick="sendToWhatsapp()"
-        class="w-full mt-5 py-4
-               rounded-2xl
-               bg-[#7FA58D]
-               text-white
-               font-semibold text-sm
-               shadow-sm
-               hover:bg-[#6F967E]
-               active:scale-[0.99]
-               transition
-               flex items-center
-               justify-center gap-2"
-      >
-
-        <svg
-          width="19"
-          height="19"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-
-          <path
-            d="M21 11.5a8.38 8.38 0 0 1-9 8.5
-               8.5 8.5 0 0 1-3.8-.9L3 20l.9-4.9
-               A8.5 8.5 0 1 1 21 11.5Z"
-          />
-
-          <path
-            d="M8.5 8.5c.3-.6.6-.6 1-.6h.4
-               c.2 0 .4.1.5.4l.7 1.7
-               c.1.2 0 .4.1.6l-.5.6
-               c-.1.2-.1.4 0 .5.3.6
-               1.1 1.7 2.2 2.2.2.1.4.1.5-.1
-               l.7-.8c.2-.2.4-.2.6-.1l1.7.8
-               c.2.1.3.5.5.5.9
-               v.4c0 .4-.2.7-.6.9
-               -.5.3-1.3.5-2.1.3
-               -1.1-.3-2.3-1-3.5-2.1
-               -1-.9-1.8-2-2.2-2.9
-               -.4-.8-.4-1.6-.1-2.3Z"
-          />
-
-        </svg>
-
-        Solicitar turno por WhatsApp
-
-      </button>
-
-
-      <!-- VOLVER -->
-
-      <button
-        type="button"
-        onclick="goBackToStep1()"
-        class="w-full mt-2 py-3
-               rounded-2xl
-               text-text-soft
-               font-medium text-sm
-               hover:bg-gray-100
-               transition"
-      >
-        ← Volver
-      </button>
-
     </section>
 
-
-    <!-- ======================================================
-         PASO 3
-    ======================================================= -->
-
-    <section
-      id="step-3"
-      class="hidden fade-in"
-    >
-
-      <div class="text-center py-8">
-
-        <div
-          class="mx-auto w-16 h-16
-                 rounded-full
-                 bg-sage-100
-                 flex items-center
-                 justify-center
-                 text-2xl mb-5"
-        >
-          ✓
+    <!-- FAQ -->
+    <section id="preguntas" class="px-5 py-16 bg-lavender-100">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-9"><p class="eyebrow uppercase text-xs font-extrabold text-lavender-500 mb-4">Para que reserves con tranquilidad</p><h2 class="text-3xl sm:text-4xl">Preguntas frecuentes</h2></div>
+        <div class="space-y-3">
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Es una consulta odontológica o médica?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">Si y no. No es la típica consulta médica u odontológica tradicional de consultorio donde solo abordan tu problema puntual. Es un encuentro virtual de orientación en salud integrativa desde una perspectiva que contempla la relación entre tu salud bucal, tu biología, tus hábitos y los distintos sistemas del organismo. A diferencia de una consulta convencional, este enfoque busca comprender cómo todos estos aspectos se relacionan entre sí para promover tu bienestar integral. Es 100% personalizada y adaptada a tus necesidades.</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Cómo se realiza la sesión?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">La sesión es 100% virtual, por videollamada. Una vez coordinado el turno, recibirás la información necesaria para conectarte.</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Cuánto dura?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">La sesión tiene una duración de 60 minutos (1 hora).</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Tengo que hacerme estudios antes?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">No es necesario realizar estudios nuevos para solicitar el encuentro. Si ya contás con análisis de laboratorio, estudios médicos u odontológicos previos que considerás relevantes, podés mencionarlo al reservar y coordinaremos cómo compartirlos de manera adecuada.</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Puedo consultar si ya tengo un diagnóstico o si estoy bajo tratamiento médico, odontológico o nutricional?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">Sí. En este caso es especialmente importante solicitar el encuentro para conversar sobre tu historia y explorar una mirada integrativa complementaria.</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Puedo consultar si estoy embarazada o buscando un embarazo?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">Podés solicitar un encuentro de orientación para conversar sobre tu contexto y tus inquietudes. Si nadie antes consideró tu salud bucal, es necesario que la incluyas.</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Necesito tener un problema de salud para consultar?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">No necesariamente. También podés buscar una mirada más amplia sobre tus hábitos, tu salud bucal y tu bienestar, con un enfoque de prevención y educación.</div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Voy a recibir un plan personalizado?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">Sí. Si bien contamos con planes dentro del método, los mismos son adaptados a tu contexto individual de cada persona. El objetivo es que te lleves prioridades ordenadas y próximos pasos de orientación acordes a lo conversado. </div></details>
+          <details class="faq bg-white rounded-2xl p-5 soft-card"><summary class="font-bold flex justify-between items-center gap-4">¿Cómo reservo?¿La sesión tiene un costo?</summary><div class="faq-answer text-sm text-ink-soft leading-7 mt-4">Para reservar, completá el formulario que se encuentra al final de esta página y enviá la solicitud por WhatsApp. El turno queda sujeto a coordinación y confirmación de disponibilidad. La sesión tiene un costo.</div></details>
         </div>
-
-        <h2 class="text-xl font-semibold">
-          ¡Solicitud preparada!
-        </h2>
-
-        <p
-          class="text-sm text-text-soft
-                 mt-3 leading-6"
-        >
-          Se abrirá WhatsApp con toda la información
-          de tu solicitud para que puedas enviarla
-          a la clínica.
-        </p>
-
       </div>
-
     </section>
 
+    <!-- CONDICIONES -->
+    <section class="px-5 py-14">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8"><p class="eyebrow uppercase text-xs font-extrabold text-sage-600 mb-3">Información práctica</p><h2 class="text-3xl sm:text-4xl">Tu encuentro, paso a paso.</h2></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-sage-100 p-5 text-center"><div class="text-3xl">⏱️</div><p class="font-bold mt-3">Duración</p><p class="text-sm text-ink-soft mt-1">60 minutos</p></div>
+          <div class="rounded-2xl bg-lavender-100 p-5 text-center"><div class="text-3xl">💻</div><p class="font-bold mt-3">Modalidad</p><p class="text-sm text-ink-soft mt-1">100% virtual</p></div>
+          <div class="rounded-2xl bg-butter-100 p-5 text-center"><div class="text-3xl">📅</div><p class="font-bold mt-3">Disponibilidad</p><p class="text-sm text-ink-soft mt-1">Lunes a sábados, <br> de 8 a 20 hs. <br>A coordinar.</p></div>
+          
+        </div>
+        <p class="text-center text-sm text-ink-soft mt-5">Para solicitar la reserva se abona la totalidad de la sesión. La fecha y el horario se confirman según disponibilidad.</p>
+      </div>
+    </section>
 
-    <!-- FOOTER -->
+    <!-- FORMULARIO -->
+    <section id="solicitud" class="px-5 py-16 bg-sage-100">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-9">
+          <p class="eyebrow uppercase text-xs font-extrabold text-sage-600 mb-4">El primer paso</p>
+          <h2 class="text-3xl sm:text-4xl">Empecemos por vos.</h2>
+          <p class="mt-4 text-ink-soft leading-7">Quiero conocer un poquito de tu historia para que nuestro encuentro sea lo más enriquecedor posible. Completá los datos y enviá tu solicitud por WhatsApp.</p>
+        </div>
+        <form id="bookingForm" class="bg-white rounded-3xl p-5 sm:p-8 shadow-soft border border-sage-100">
+          <div class="mb-6">
+            <label for="nombre" class="block text-sm font-bold mb-2">Nombre y apellido <span class="text-terra-500">*</span></label>
+            <input id="nombre" name="nombre" required autocomplete="name" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm" placeholder="Ej. María González">
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5 mb-6">
+            <div><label for="telefono" class="block text-sm font-bold mb-2">Número de WhatsApp <span class="text-terra-500">*</span></label><input id="telefono" name="telefono" type="tel" required autocomplete="tel" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm" placeholder="Ej. 223 555 1234"></div>
+            <div><label for="preferencia" class="block text-sm font-bold mb-2">Días y horarios de preferencia</label><input id="preferencia" name="preferencia" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm" placeholder="Ej. martes por la mañana"></div>
+          </div>
 
-    <footer
-      class="text-center mt-10 pb-5"
-    >
+          <fieldset class="mb-7">
+            <legend class="text-sm font-bold mb-2">¿Qué te motivó a buscar este espacio?</legend>
+            <p class="text-xs text-ink-muted mb-3">Podés marcar más de una opción.</p>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Cansancio y falta de energía" class="mt-1 accent-sage-600">Cansancio y falta de energía</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Problemas de sueño" class="mt-1 accent-sage-600">Problemas de sueño</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Estrés, ansiedad o alerta constante" class="mt-1 accent-sage-600">Estrés, ansiedad o alerta constante</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Periodontitis, sangrado o inflamación de encías" class="mt-1 accent-sage-600">Periodontitis, sangrado o inflamación de encías</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Bruxismo, apretamiento o ATM" class="mt-1 accent-sage-600">Bruxismo, apretamiento o ATM</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Problemas digestivos" class="mt-1 accent-sage-600">Problemas digestivos</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Salud hormonal o ciclo menstrual" class="mt-1 accent-sage-600">Salud hormonal o ciclo menstrual</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Embarazo o búsqueda de embarazo" class="mt-1 accent-sage-600">Embarazo o búsqueda de embarazo</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Enfermedad autoinmune o inmunidad" class="mt-1 accent-sage-600">Enfermedad autoinmune o inmunidad</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Inflamación o molestias recurrentes" class="mt-1 accent-sage-600">Inflamación o molestias recurrentes</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Migrañas, cefaleas o tensión muscular" class="mt-1 accent-sage-600">Migrañas, cefaleas o tensión muscular</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Caries frecuentes, sensibilidad dental, amalgamas" class="mt-1 accent-sage-600">Caries frecuentes, sensibilidad dental, amalgamas</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Tratamientos de conductos que fallan" class="mt-1 accent-sage-600">Tratamientos de conductos que fallan</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm"><input type="checkbox" name="motivos" value="Prevención y bienestar general" class="mt-1 accent-sage-600">Prevención y bienestar general</label>
+              <label class="check-card flex gap-3 items-start border border-gray-200 rounded-xl p-3 text-sm sm:col-span-2"><input type="checkbox" name="motivos" value="Otro motivo" class="mt-1 accent-sage-600">Otro motivo</label>
+            </div>
+          </fieldset>
 
-      <p
-        class="text-[11px] text-gray-400
-               leading-5"
-      >
-        La solicitud será enviada por WhatsApp.
-        La confirmación del turno queda sujeta
-        a disponibilidad.
-      </p>
+          <div class="mb-6">
+            <label for="otro" class="block text-sm font-bold mb-2">Si querés, contame algo más sobre el motivo de tu consulta</label>
+            <textarea id="otro" name="otro" rows="3" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm resize-y" placeholder="Podés ampliar alguna de las opciones anteriores o incluir alguna que no esté mencionada..."></textarea>
+          </div>
+          <div class="mb-6">
+            <label for="diagnostico" class="block text-sm font-bold mb-2">¿Actualmente tenés algún diagnóstico médico u odontológico?</label>
+            <select id="diagnostico" name="diagnostico" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm bg-white">
+              <option value="">Seleccioná una opción</option><option>Sí</option><option>No</option><option>Estoy en proceso de evaluación</option><option>Prefiero conversarlo durante el encuentro</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label for="diagnosticoDetalle" class="block text-sm font-bold mb-2">Si respondiste que sí, ¿querés mencionar cuál?</label>
+            <textarea id="diagnosticoDetalle" name="diagnosticoDetalle" rows="2" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm resize-y" placeholder="Campo opcional"></textarea>
+          </div>
+          <div class="mb-6">
+            <label for="estudios" class="block text-sm font-bold mb-2">¿Tenés análisis o estudios recientes que te gustaría comentar?</label>
+            <select id="estudios" name="estudios" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm bg-white">
+              <option value="">Seleccioná una opción</option><option>Sí, tengo estudios recientes</option><option>Tengo algunos estudios</option><option>No tengo estudios recientes</option><option>No estoy segura/o</option>
+            </select>
+          </div>
+          
+          <div class="rounded-2xl bg-butter-100 border border-butter-200 p-5 mb-6">
+            <p class="font-bold text-sm">📋 Resumen de la solicitud</p>
+            <div class="flex justify-between gap-4 mt-4 text-sm"><span class="text-ink-soft">Duración</span><strong>60 minutos</strong></div>
+            <div class="flex justify-between gap-4 mt-2 text-sm"><span class="text-ink-soft">Modalidad</span><strong>Virtual</strong></div>
+            <div class="flex justify-between gap-4 mt-2 text-sm"><span class="text-ink-soft">Costo</span><strong class="text-terra-600">$50.000</strong></div>
+            <p class="text-xs text-ink-soft leading-6 mt-4 pt-3 border-t border-butter-200">Para solicitar la reserva se abona la totalidad de la sesión. Una vez realizado el pago, podrás enviar el comprobante por WhatsApp. La fecha y el horario quedan sujetos a coordinación y confirmación.</p>
+          </div>
+          
+          <button type="submit" class="btn w-full rounded-2xl bg-sage-500 hover:bg-sage-600 text-white py-4 font-extrabold text-sm shadow-sm">Enviar solicitud por WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="text-center text-xs text-ink-muted leading-5 mt-4">La solicitud no confirma automáticamente el turno. Te responderé para coordinar la disponibilidad y los pasos siguientes.</p>
+        </form>
+      </div>
+    </section>
 
-    </footer>
-
+    <!-- CIERRE -->
+    <section class="px-5 py-16 text-center">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-4xl mb-4">🌿</div>
+        <h2 class="text-3xl sm:text-4xl">Tu cuerpo no funciona por partes. Tu salud tampoco debería abordarse así.</h2>
+        <p class="mt-5 text-ink-soft leading-7">Cada síntoma tiene un contexto, cada historia es diferente y cada proceso necesita una mirada propia.</p>
+        <p class="mt-4 font-semibold text-sage-700">Gracias por confiarme una parte de tu camino hacia el bienestar. 💚</p>
+      </div>
+    </section>
   </main>
 
-
-  <!-- ========================================================
-       JAVASCRIPT
-  ========================================================= -->
+  <footer class="px-5 py-8 bg-sage-200/80">
+    <div class="max-w-4xl mx-auto text-center">
+    
+      <p class="text-xs text-ink-muted mt-4">© <span id="year"></span> Dra. Od. Verónica A. Dubois | Salud integrativa</p>
+    </div>
+  </footer>
 
   <script>
-
-    /*
-    ============================================================
-    CONFIGURACIÓN
-    ============================================================
-    */
-
+    // CONFIGURACIÓN: conservé el número de WhatsApp de tu versión anterior.
     const CLINICA_WHATSAPP = "5492236662804";
 
-
-    /*
-    ============================================================
-    ESTADO
-    ============================================================
-    */
-
-    let modality = "virtual";
-
-
-    /*
-    ============================================================
-    IR AL PASO 2
-    ============================================================
-    */
-
-    function goToStep2() {
-
-      if (modality !== "virtual") {
-        return;
-      }
-
-      document
-        .getElementById("step-1")
-        .classList.add("hidden");
-
-      document
-        .getElementById("step-2")
-        .classList.remove("hidden");
-
-      updateSummary();
-      setProgress(2);
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-    }
-
-
-    /*
-    ============================================================
-    VOLVER AL PASO 1
-    ============================================================
-    */
-
-    function goBackToStep1() {
-
-      document
-        .getElementById("step-2")
-        .classList.add("hidden");
-
-
-      document
-        .getElementById("step-1")
-        .classList.remove("hidden");
-
-
-      setProgress(1);
-
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-    }
-
-
-    /*
-    ============================================================
-    VALIDAR
-    ============================================================
-    */
-
-    function validateForm() {
-
-      updateSummary();
-
-    }
-
-
-    /*
-    ============================================================
-    ACTUALIZAR RESUMEN
-    ============================================================
-    */
-
-    function updateSummary() {
-
-      document
-        .getElementById("summary-reservation")
-        .textContent = "$50.000";
-
-    }
-
-
-    /*
-    ============================================================
-    ENVIAR A WHATSAPP
-    ============================================================
-    */
-
-    function sendToWhatsapp() {
-
-      const nombre =
-        document
-          .getElementById("nombre")
-          .value
-          .trim();
-
-      const telefono =
-        document
-          .getElementById("telefono")
-          .value
-          .trim();
-
-      const motivo =
-        document
-          .getElementById("motivo")
-          .value
-          .trim();
-
-      const preferenciaVirtual =
-        document
-          .getElementById("virtual-preference")
-          .value
-          .trim();
-
-      if (!nombre || !telefono || !motivo) {
-        alert(
-          "Por favor completá todos los campos obligatorios."
-        );
-        return;
-      }
-
-      const mensaje =
-
-`Hola! Quiero reservar mi sesión.
-
-*SOLICITUD DE SESIÓN*
-
-*Preferencia de días y horarios:*
-${preferenciaVirtual || "A coordinar"}
-
-*Nombre y apellido:*
-${nombre}
-
-*WhatsApp:*
-${telefono}
-
-*Motivo de consulta:*
-${motivo}
-`;
-
-      const whatsappURL =
-        "https://wa.me/" +
-        CLINICA_WHATSAPP +
-        "?text=" +
-        encodeURIComponent(mensaje);
-
-      document
-        .getElementById("step-2")
-        .classList.add("hidden");
-
-      document
-        .getElementById("step-3")
-        .classList.remove("hidden");
-
-      setProgress(3);
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-      setTimeout(() => {
-        window.open(whatsappURL, "_blank");
-      }, 300);
-
-    }
-
-
-    /*
-    ============================================================
-    PROGRESO
-    ============================================================
-    */
-
-    function setProgress(step) {
-
-      const progress1 =
-        document.getElementById(
-          "progress-1"
-        );
-
-
-      const progress2 =
-        document.getElementById(
-          "progress-2"
-        );
-
-
-      const progress3 =
-        document.getElementById(
-          "progress-3"
-        );
-
-
-      [
-        progress1,
-        progress2,
-        progress3
-      ].forEach(
-        element => {
-
-          element.classList.remove(
-            "bg-sage-300"
-          );
-
-          element.classList.add(
-            "bg-gray-200"
-          );
-
-        }
-      );
-
-
-      if (step >= 1) {
-
-        progress1.classList.remove(
-          "bg-gray-200"
-        );
-
-        progress1.classList.add(
-          "bg-sage-300"
-        );
-
-      }
-
-
-      if (step >= 2) {
-
-        progress2.classList.remove(
-          "bg-gray-200"
-        );
-
-        progress2.classList.add(
-          "bg-sage-300"
-        );
-
-      }
-
-
-      if (step >= 3) {
-
-        progress3.classList.remove(
-          "bg-gray-200"
-        );
-
-        progress3.classList.add(
-          "bg-sage-300"
-        );
-
-      }
-
-    }
-
-
-    /*
-    ============================================================
-    EVENTOS
-    ============================================================
-    */
-
-    document
-      .getElementById("nombre")
-      .addEventListener(
-        "input",
-        validateForm
-      );
-
-
-    document
-      .getElementById("telefono")
-      .addEventListener(
-        "input",
-        validateForm
-      );
-
-
-    document
-      .getElementById("motivo")
-      .addEventListener(
-        "input",
-        validateForm
-      );
-
-
-    /*
-    ============================================================
-    INICIALIZACIÓN
-    ============================================================
-    */
-
-    setProgress(1);
-
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const bookingForm = document.getElementById("bookingForm");
+
+    bookingForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const datos = new FormData(bookingForm);
+      const obtener = campo => String(datos.get(campo) ?? "").trim();
+      const nombre = obtener("nombre");
+      const telefono = obtener("telefono");
+      const preferencia = obtener("preferencia");
+      const motivos = datos.getAll("motivos").map(String);
+      const otro = obtener("otro");
+      const diagnostico = obtener("diagnostico");
+      const diagnosticoDetalle = obtener("diagnosticoDetalle");
+      const estudios = obtener("estudios");
+
+      const mensaje = [
+        "Hola! Quiero solicitar una sesión virtual de salud integrativa.",
+        "",
+        "*DATOS DE CONTACTO*",
+        "Nombre y apellido: " + nombre,
+        "WhatsApp: " + telefono,
+        "Preferencia de días/horarios: " + (preferencia || "A coordinar"),
+        "",
+        "*MOTIVO/S DE CONSULTA*",
+        motivos.length ? motivos.map(motivo => "• " + motivo).join("\n") : "No especificado",
+        otro ? "Ampliación: " + otro : "",
+        "",
+        "*ANTECEDENTES (información inicial)*",
+        "¿Tiene diagnóstico?: " + (diagnostico || "No especificado"),
+        diagnosticoDetalle ? "Detalle: " + diagnosticoDetalle : "",
+        "Estudios recientes: " + (estudios || "No especificado"),
+        ""
+      ].filter(Boolean).join("\n");
+
+      const whatsappURL = "https://wa.me/" + CLINICA_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
   </script>
-
 </body>
 </html>
