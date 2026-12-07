@@ -124,6 +124,14 @@
       transform: rotate(180deg);
     }
 
+    details[open] .toggle-more {
+      display: none;
+    }
+
+    details:not([open]) .toggle-less {
+      display: none;
+    }
+
     details summary:focus-visible {
       outline: 2px solid #64806f;
       outline-offset: -3px;
@@ -452,7 +460,7 @@
       </div>
 
         <!-- MÓDULO 1 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
+        <details open class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
           <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">01</span>
             <span class="min-w-0 flex-1">
@@ -468,9 +476,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Odontología integrativa con base científica</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
@@ -498,9 +510,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Microbiota oral, biofilm, inmunidad e inflamación</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
@@ -533,9 +549,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">La boca y el organismo: ejes de comunicación</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
@@ -566,9 +586,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Hábitos y estilo de vida: el entorno del ecosistema oral</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
@@ -598,9 +622,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Genética, epigenética y susceptibilidad individual</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
@@ -630,9 +658,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Enfermedades sistémicas y salud oral</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
@@ -663,9 +695,13 @@
               </span>
               <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Salud oral a lo largo de la vida</span>
             </span>
-            <svg class="chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
+              <span class="toggle-more">Ver más</span>
+              <span class="toggle-less">Ver menos</span>
+              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </summary>
           <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
             <ol class="grid gap-2 sm:grid-cols-2">
