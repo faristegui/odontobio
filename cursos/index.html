@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Odontología integrativa | Programa del curso</title>
-  <meta name="description" content="Programa del curso de Odontología integrativa: una visión sistémica más allá de la boca.">
-
-  <!-- Tailwind CSS -->
+  <title>OdontoBio · Academia de Odontología Integrativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Outfit:wght@300;400;500&amp;family=Caveat:wght@400;500&amp;display=swap" rel="stylesheet">
+  
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Configuración de colores -->
+  
   <script>
     tailwind.config = {
       theme: {
@@ -54,10 +53,11 @@
           boxShadow: {
             'glow': '0 0 40px -10px rgba(125, 154, 140, 0.25)',
             'card': '0 20px 50px -15px rgba(0, 0, 0, 0.08)',
+            'card-hover': '0 25px 60px -12px rgba(0, 0, 0, 0.12)',
           },
           animation: {
-            'fade-in': 'fadeIn 0.4s ease-out',
-            'slide-up': 'slideUp 0.4s ease-out',
+            'fade-in': 'fadeIn 0.5s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
           },
           keyframes: {
             fadeIn: {
@@ -65,24 +65,20 @@
               '100%': { opacity: '1' },
             },
             slideUp: {
-              '0%': {
-                opacity: '0',
-                transform: 'translateY(12px)'
-              },
-              '100%': {
-                opacity: '1',
-                transform: 'translateY(0)'
-              },
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
             }
           }
         }
       }
     }
   </script>
-
-  <!-- Tipografías y estilos -->
+  
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap');
+    :root {
+      --clay: #c98a6e;
+      --hand: 'Caveat', cursive;
+    }
 
     body {
       font-family: 'Outfit', system-ui, sans-serif;
@@ -97,675 +93,701 @@
       letter-spacing: 0.04em;
     }
 
-    main > div:first-child h2 {
+    #inicio h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
     }
 
-    details summary::-webkit-details-marker {
-      display: none;
+    .hand {
+      font-family: var(--hand);
+      font-size: 1.55rem;
+      color: var(--clay);
+      line-height: 1.1;
+      margin: 0 0 0.4rem;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
-    details summary {
-      transition: background-color 0.2s ease;
+    #inicio .hand {
+      font-size: 2rem;
     }
 
-    details[open] > summary {
-      background: linear-gradient(90deg, #f9f7f4, #ffffff);
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #64806f;
     }
 
-    details[open] > summary > span:first-child {
-      background: #64806f;
-      color: #ffffff;
-      box-shadow: 0 8px 18px -8px rgba(100, 128, 111, 0.65);
+    html {
+      scroll-behavior: smooth;
     }
 
-    details[open] .chevron {
-      transform: rotate(180deg);
+    .course-image {
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .group:hover .course-image {
+      transform: scale(1.06);
     }
 
-    details[open] .toggle-more {
-      display: none;
+    #inicio {
+      background-image: url('img/fondo.jpeg');
+      background-size: cover;
+      background-position: center 38%;
     }
 
-    details:not([open]) .toggle-less {
-      display: none;
-    }
-
-    details summary:focus-visible {
-      outline: 2px solid #64806f;
-      outline-offset: -3px;
+    @media (max-width: 767px) {
+      #inicio {
+        background-position: 62% center;
+      }
     }
   </style>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EY6PJWCLDV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
 
-  gtag('config', 'G-EY6PJWCLDV');
-</script>
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col">
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-medical-200/90 backdrop-blur-xl border-b border-slate-200/70 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="img/logo.png" alt="OdontoBio" class="h-12 w-auto max-w-[220px] object-contain mix-blend-multiply">
+        </a>
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-medical-100/90 backdrop-blur-xl">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-      <a href="#" class="flex items-center gap-3" aria-label="Odontobio, inicio">
-        <img
-          src="../img/logo.png"
-          alt="Odontobio"
-          class="h-11 w-auto max-w-[220px] object-contain mix-blend-multiply"
-        >
-      </a>
+        <!-- Navegación desktop -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="nav-link text-sm font-semibold text-slate-600 active">Inicio</a>
+          <a href="#cursos" class="nav-link text-sm font-semibold text-slate-600">Cursos</a>
+          <a href="#enfoque" class="nav-link text-sm font-semibold text-slate-600">Enfoque</a>
+          <a href="#contacto" class="nav-link text-sm font-semibold text-slate-600">Contacto</a>
+        </nav>
 
-      <a
-        href="https://wa.me/5492236662804?text=Hola%2C%20quiero%20inscribirme%20al%20curso%20de%20Odontolog%C3%ADa%20Integrativa."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-[#187A42] px-3 py-2 text-white shadow-sm transition hover:bg-[#125F33] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] sm:px-4"
-        aria-label="Quiero inscribirme por WhatsApp"
-      >
-        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20.52 3.48A11.83 11.83 0 0 0 2.43 17.76L1 23l5.37-1.41A11.83 11.83 0 0 0 20.52 3.48ZM12 21.1a9.1 9.1 0 0 1-4.64-1.27l-.33-.2-3.19.84.85-3.11-.22-.35A9.1 9.1 0 1 1 12 21.1Zm5-6.82c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.26s.98 2.62 1.12 2.8c.14.18 1.92 2.94 4.65 4.12.65.28 1.15.45 1.55.58.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32Z"/>
-        </svg>
-        <span class="flex flex-col items-start leading-tight">
-          <span class="text-xs font-semibold">Quiero inscribirme</span>
-        </span>
-      </a>
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <a href="#cursos" 
+             class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-medical-600 to-medical-700 hover:from-medical-700 hover:to-medical-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-medical-600/25 transition-all hover:shadow-lg hover:shadow-medical-600/30">
+            Ver cursos y formaciones
+          </a>
+          
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-100">
+        <nav class="flex flex-col gap-1 pt-3">
+          <a href="#inicio" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Inicio</a>
+          <a href="#cursos" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Cursos</a>
+          <a href="#enfoque" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Enfoque</a>
+          <a href="#contacto" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">Contacto</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+  <main>
 
-    <!-- INTRODUCCIÓN -->
-    <section class="relative isolate mb-10 overflow-hidden rounded-3xl border border-medical-200/80 bg-gradient-to-br from-white via-medical-50 to-teal-50 px-6 py-8 shadow-sm animate-fade-in sm:px-10 sm:py-11">
-      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-teal-100/70 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-medical-200/50 blur-3xl"></div>
-      <div aria-label="Tercera edición" class="absolute -right-12 top-8 z-10 w-48 rotate-45 border-y border-white/30 bg-gradient-to-r from-medical-700 to-medical-900 py-2 text-center text-xs font-bold uppercase tracking-[0.18em] text-white shadow-lg sm:-right-10 sm:top-10 sm:w-56 sm:py-2.5 sm:text-sm">
-        3.ª edición
-      </div>
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="relative w-full overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-medical-50/95 via-medical-50/80 to-medical-50/10 pointer-events-none"></div>
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-medical-200/25 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4"></div>
+      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-teal-200/30 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
 
-      <div class="relative">
-        <div>
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-medical-200 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-medical-700 shadow-sm">
-            <svg class="h-4 w-4 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/>
-            </svg>
-            Curso de posgrado
-          </div>
-          <h1 class="max-w-5xl text-4xl leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            Odontología integrativa
-            <span class="mt-1 block bg-gradient-to-r from-medical-600 to-teal-500 bg-clip-text text-transparent">
-              una visión sistémica más allá de la boca
+      <div class="relative w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 py-20 sm:py-28 lg:py-12">
+        <div class="max-w-3xl animate-fade-in">
+          <div class="inline-flex items-center gap-2.5 bg-white/80 backdrop-blur-sm text-medical-700 text-xs font-semibold px-4 py-2 rounded-full mb-7 border border-medical-100 shadow-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-medical-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-medical-500"></span>
             </span>
-          </h1>
-          <p class="mt-5 mb-5 max-w-4xl rounded-2xl border border-medical-300 bg-medical-100 px-5 py-4 text-base font-semibold leading-relaxed text-medical-900 shadow-sm sm:px-6 sm:text-lg">
-            ¡A pedido de ustedes y tras agotar los cupos de la segunda edición, lanzamos la tercera!
-            <span class="mt-1 block font-bold text-medical-950">No te quedes afuera, los lugares son limitados.</span>
-          </p>
-
-          <p class="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Un recorrido desde los fundamentos y el pensamiento crítico hasta los mecanismos biológicos,
-            las relaciones entre la boca y el organismo, y su aplicación en la práctica clínica.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FUNDAMENTOS -->
-    <section class="mb-10 rounded-3xl border border-medical-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10" aria-labelledby="foundations-title">
-      <div class="flex items-start gap-4">
-        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-medical-100 text-medical-700">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 3.5c-2.2 0-3.6 1.7-3.6 4.1 0 1.7.7 3.1 1.2 4.2.5 1.1.8 2.2 1 4.1.1 1.5.7 2.6 1.4 2.6s1.3-1.1 1.4-2.6c.2-1.9.5-3 1-4.1.5-1.1 1.2-2.5 1.2-4.2 0-2.4-1.4-4.1-3.6-4.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M8.8 8.3c.4.4.8.6 1.4.7m5-1.2c-.4.4-.8.6-1.4.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <div>
-          <h2 id="foundations-title" class="mt-1 text-2xl text-slate-900 sm:text-3xl">Fundamentos</h2>
-        </div>
-      </div>
-
-      <div class="mt-6 grid gap-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-        <p>
-          Los avances en la integración biológica con las ciencias biomédicas han ampliado la comprensión de la relación entre la salud oral y el resto del organismo. La cavidad oral constituye un ecosistema dinámico, influenciado por factores locales, sistémicos, ambientales y propios de cada individuo.
-        </p>
-        <p>
-          En este contexto, la odontología integrativa propone ampliar la mirada clínica, incorporando conocimientos y fundamentos biológicos relacionados con el funcionamiento de nuestro organismo en su totalidad. La boca no está separada del resto del cuerpo.
-        </p>
-        <p>
-          Esta formación busca integrar estos conocimientos a la práctica odontológica, promoviendo el pensamiento crítico, la interpretación de la evidencia científica y una atención personalizada, preventiva y fundamentada en la biomedicina.
-        </p>
-      </div>
-    </section>
-
-    <!-- INFORMACIÓN DEL CURSO -->
-    <section class="relative isolate mb-10 overflow-hidden rounded-3xl border border-medical-200/80 bg-white shadow-card" aria-labelledby="course-info-title">
-      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-teal-100/70 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-28 left-1/4 h-56 w-56 rounded-full bg-medical-200/50 blur-3xl"></div>
-
-      <div class="relative grid lg:grid-cols-[1.2fr_0.8fr]">
-        <div class="p-6 sm:p-8 lg:p-10">
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-medical-200 bg-medical-50/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-medical-700">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3m-3 3h3m3-3h2m-2 3h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            Información del curso
+            Formación continua · Acceso profesional
           </div>
-          <h2 id="course-info-title" class="text-2xl text-slate-900 sm:text-3xl">Tu cursada, en detalle</h2>
-          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
-            Una formación para llevar la mirada integrativa a tu práctica clínica.
-          </p>
+          
+          <h2 class="text-3xl sm:text-5xl lg:text-[2.7rem] font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+            <span class="hand">Formaciones y actualizaciones en</span><br class="hidden sm:block">
+            <span class="lg:text-[3rem] text-medical-600 font-semibold">
+              Salud Integrativa
+            </span>
+          </h2>
+          
+         <div class="mt-6 max-w-2xl space-y-5 text-slate-600 text-lg sm:text-xl leading-relaxed">
 
-          <dl class="mt-7 grid gap-3 sm:grid-cols-2">
-            <div class="flex items-start gap-3 rounded-2xl border border-medical-100 bg-medical-50/70 p-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-medical-600 shadow-sm">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3m-3 3h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-medical-600">Fecha de inicio</dt>
-                <dd class="mt-1 text-sm font-medium text-slate-800">Lunes 15/02/2027</dd>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-medical-100 bg-medical-50/70 p-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-medical-600 shadow-sm">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-medical-600">Modalidad</dt>
-                <dd class="mt-1 text-sm font-medium text-slate-800">100% virtual y asincrónica: accedé a las clases cuando quieras.</dd>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-medical-100 bg-medical-50/70 p-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-medical-600 shadow-sm">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                  <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-medical-600">Clases</dt>
-                <dd class="mt-1 text-sm font-medium text-slate-800">7 clases grabadas + bonus adicionales por cada tema.</dd>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-medical-100 bg-medical-50/70 p-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-medical-600 shadow-sm">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-medical-600">Duración</dt>
-                <dd class="mt-1 text-sm font-medium text-slate-800">2 horas cada clase.</dd>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-medical-100 bg-medical-50/70 p-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-medical-600 shadow-sm">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-medical-600">Publicación</dt>
-                <dd class="mt-1 text-sm font-medium text-slate-800">Una clase nueva cada lunes, a partir de la fecha de inicio.</dd>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-medical-100 bg-medical-50/70 p-4">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-medical-600 shadow-sm">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3" y="5" width="13" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="m16 10 5-3v10l-5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-medical-600">Encuentros en vivo</dt>
-                <dd class="mt-1 text-sm font-medium leading-relaxed text-slate-800">2 encuentros opcionales para resolver dudas.</dd>
-              </div>
-            </div>
-          </dl>
+  <p>
+    Espacios de formación y actualización para quienes buscan profundizar sus conocimientos sobre
+    <span class="font-semibold text-medical-700">salud, biología humana real y aplicable, bienestar y medicina del estilo de vida</span>,
+    desde una perspectiva verdaderamente integrativa.
+  </p>
 
-          <a
-            href="https://wa.me/5492236662804?text=Hola%2C%20quiero%20inscribirme%20al%20curso%20de%20Odontolog%C3%ADa%20Integrativa."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#187A42] px-5 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#125F33] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] sm:w-auto"
-            aria-label="Quiero inscribirme por WhatsApp"
-          >
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.52 3.48A11.83 11.83 0 0 0 2.43 17.76L1 23l5.37-1.41A11.83 11.83 0 0 0 20.52 3.48ZM12 21.1a9.1 9.1 0 0 1-4.64-1.27l-.33-.2-3.19.84.85-3.11-.22-.35A9.1 9.1 0 1 1 12 21.1Zm5-6.82c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.26s.98 2.62 1.12 2.8c.14.18 1.92 2.94 4.65 4.12.65.28 1.15.45 1.55.58.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32Z"/>
-            </svg>
-            <span>Quiero inscribirme</span>
-          </a>
-        </div>
+  <p>
+    Propuestas educativas fundamentadas en la
+    <span class="font-semibold text-medical-700"> evidencia científica disponible demostrada</span>
+    y en los avances más recientes de la investigación, que integran conocimiento, pensamiento crítico y una mirada interdisciplinaria de la salud.
+  </p>
 
-        <div class="relative border-t border-medical-200/80 bg-gradient-to-br from-medical-50 via-white to-teal-50 p-6 sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-medical-700">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M3 10h18m-13 5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            Precio y formas de pago
-          </div>
+  <p class="border-l-4 border-medical-500 pl-5 py-1 text-slate-700">
+    <i>Porque comprender la salud requiere ir más allá de los síntomas, cuestionar lo establecido y entender al organismo desde su complejidad biológica, respetando su fisiología y su interacción con el entorno.</i>
+  </p>
 
-          <div class="mt-4 rounded-2xl border border-teal-300/80 bg-teal-50 p-5 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Precio del curso</p>
-            <p class="mt-1 text-3xl font-semibold tracking-tight text-slate-900">$550.000</p>
-            <p class="mt-1 text-sm text-slate-600">Hasta 3 cuotas sin interés</p>
-          </div>
+</div>
 
-          <div class="mt-3 rounded-2xl bg-medical-700 p-5 text-white shadow-lg shadow-medical-700/20">
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-medical-100">Beneficio abonando en un pago mediante transferencia</p>
-            <p class="mt-1 text-3xl font-semibold tracking-tight">$450.000</p>
-          </div>
 
-          <div class="mt-3 rounded-2xl border  p-5">
-            <div class="flex items-center justify-between gap-3">
-              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-teal-700">Beneficio promocional</p>
-              <span class="shrink-0 rounded-full bg-teal-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">¡AGOTADO!</span>
-            </div>
-            
-            <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">$400.000</p>
-            <div class="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm font-bold text-rose-700">
-              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M12 7.5v5m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <div class="mt-10 flex flex-col sm:flex-row gap-4">
+            <a href="#cursos" 
+               class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-medical-600 to-medical-700 hover:from-medical-700 hover:to-medical-800 text-white font-semibold px-8 py-3.5 rounded-xl shadow-lg shadow-medical-600/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-medical-600/35">
+              Explorar cursos
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
-              <span>¡Promoción Finalizada 30/11/2026!</span>
-            </div>
+            </a>
+            <a href="#enfoque" 
+               class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-8 py-3.5 rounded-xl border border-slate-200 shadow-sm transition-all hover:border-slate-300">
+              Nuestro enfoque
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TEMARIO -->
-    <section id="contenido" class="animate-slide-up">
-      
+    <!-- ========== TRUST STRIP ========== -->
+<section class="border-y border-slate-200/60 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
 
-      <section class="mb-6 overflow-hidden rounded-3xl border-2 border-teal-500 bg-gradient-to-br from-teal-50 via-white to-medical-50 shadow-lg shadow-teal-500/10" aria-labelledby="course-logic-title">
-        <div class="border-b border-teal-400/50 bg-gradient-to-r from-teal-700 to-medical-700 px-5 py-5 sm:px-6">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Recorrido del curso</p>
-          <h3 id="course-logic-title" class="mt-1 text-xl text-white sm:text-2xl" style="text-transform: none;">La lógica global del curso</h3>
-        </div>
-
-        <div class="grid divide-y divide-teal-200">
-          <div class="grid bg-teal-600 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white sm:grid-cols-[92px_1fr] sm:px-6">
-            <span>Módulo</span>
-            <span>Pregunta central a responder</span>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">1</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Qué significa realmente hacer odontología integrativa? ¿Es lo mismo que la odontología biológica, funcional u odontofocal?</p>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">2</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Cómo interactúan la microbiota, el biofilm, la inmunidad y la inflamación en el ecosistema bucal?</p>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">3</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Cómo se relaciona la boca con otros sistemas complejos del cuerpo humano?</p>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">4</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Cómo influyen los hábitos y el estilo de vida de cada persona en la salud bucal?</p>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">5</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Por qué las personas responden de manera diferente? ¿Existe una única causa que lo condiciona?</p>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">6</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Cómo modifican las enfermedades sistémicas y la medicación habitual la salud bucal y la atención odontológica?</p>
-          </div>
-
-          <div class="grid gap-2 px-5 py-4 sm:grid-cols-[92px_1fr] sm:items-start sm:px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white shadow-sm">7</span>
-            <p class="text-sm font-medium leading-relaxed text-slate-800 sm:text-base">¿Cómo cambia la salud oral a lo largo de la vida? ¿Qué debemos tener en cuenta en cada etapa de vida de una persona?</p>
-          </div>
-        </div>
-      </section>
-
-      <div class="space-y-3">
-
-<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-medical-600">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M8 7h8M8 10h8m-8 3h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            Plan de estudios
-          </p>
-          <h2 class="mt-1 text-2xl text-slate-900 sm:text-3xl">Contenido del curso</h2>
-        </div>
-        <p class="text-sm text-slate-500">7 módulos · 37 bloques</p>
-      </div>
-
-        <!-- MÓDULO 1 -->
-        <details open class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">01</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 1</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  15/02 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Odontología integrativa con base científica</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>Cambiar la mirada: de la odontología tradicional al enfoque sistémico integrativo. <br>El límite de mirar un problema de forma aislada.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>Definir el enfoque integrativo con base y evidencia científica. Diferencias con la Odontología Biológica y la Odontología funcional.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700 sm:col-span-2"><span class="mr-2 font-semibold text-medical-600">III.</span>Pensamiento crítico y pseudociencias: ¿qué define una odontología integrativa científicamente sólida? <br>El gran problema en salud de la información en redes sociales sin sustento científico real.</li>
-            </ol>
-          </div>
-        </details>
-
-        <!-- MÓDULO 2 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">02</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 2</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  22/02 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Microbiota oral, biofilm, inmunidad e inflamación</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>La microbiota oral y la cavidad bucal como ecosistema.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>El biofilm oral como forma de vida microbiana</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">III.</span>Homeostasis (eubiosis), disbiosis y selección ecológica. <br>Ejemplos actuales aplicados a caries y periodontitis.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">IV.</span>Inmunidad oral e inflamación: en salud, caries y periodontitis.</li>
-              <li class="rounded-xl bg-medical-50 px-4 py-3 text-sm text-medical-800 sm:col-span-2">
-                <span class="mr-2 font-semibold text-medical-600">V.</span>De los mecanismos biológicos al razonamiento clínico
-                <span class="mt-1 block pl-6 text-xs text-slate-600">Comprender el ecosistema bucal para tomar mejores decisiones</span>
-              </li>
-            </ol>
-          </div>
-        </details>
-
-        <!-- MÓDULO 3 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">03</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 3</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  01/03 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">La boca y el organismo: ejes de comunicación</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>¿Cómo se comunica la boca con el resto del organismo? Principales vías de comunicación.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>El eje boca–intestino: El eje más estudiado y con mayor impacto en la salud general.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">III.</span>El eje boca–sistema metabólico.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">IV.</span>El eje boca–sistema cardiovascular.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">V.</span>Eje Boca-cerebro y eje boca-sistema respiratorio.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">VI.</span>Interpretar los ejes sin caer en simplificaciones. ¿Qué nos dice la ciencia?</li>
-            </ol>
-          </div>
-        </details>
-
-        <!-- MÓDULO 4 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">04</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 4</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  08/03 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Hábitos y estilo de vida: el entorno del ecosistema oral</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>Hábitos, estilo de vida y enfermedad: una relación biológica compleja.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>Alimentación, nutrición microbiana, metabolismo y salud oral.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">III.</span>Estrés, sistema nervioso y salud oral.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">IV.</span>Sueño, ritmos biológicos, respiración y función.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700 sm:col-span-2"><span class="mr-2 font-semibold text-medical-600">V.</span>Del conocimiento a la intervención: integrar hábitos en la práctica clínica.</li>
-            </ol>
-          </div>
-        </details>
-
-        <!-- MÓDULO 5 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">05</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 5</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  15/03 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Genética, epigenética y susceptibilidad individual</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>¿Por qué dos personas responden diferente?</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>Genética y salud oral</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">III.</span>Epigenética: cómo el ambiente regula la expresión de los genes</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">IV.</span>Ambiente, inflamación y epigenética</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700 sm:col-span-2"><span class="mr-2 font-semibold text-medical-600">V.</span>Hacia una odontología de precisión</li>
-            </ol>
-          </div>
-        </details>
-
-        <!-- MÓDULO 6 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">06</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 6</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  22/03 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Enfermedades sistémicas y salud oral</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>La enfermedad sistémica modifica el contexto odontológico: implicancias para el diagnóstico y el tratamiento.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>Diabetes, condiciones metabólicas y salud periodontal.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">III.</span>Enfermedad cardiovascular y salud oral.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">IV.</span>Alteraciones inmunitarias, inflamatorias, neurodegenerativas y otros trastornos sistémicos.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">V.</span>Medicación, tratamientos médicos y cavidad oral.</li>
-              <li class="rounded-xl bg-medical-50 px-4 py-3 text-sm text-medical-800"><span class="mr-2 font-semibold text-medical-600">VI.</span>El trabajo interdisciplinario: límites del rol odontológico</li>
-            </ol>
-          </div>
-        </details>
-
-        <!-- MÓDULO 7 -->
-        <details class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-medical-300 hover:shadow-card">
-          <summary class="flex cursor-pointer list-none items-center gap-4 px-4 py-4 sm:px-6">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-medical-100 text-sm font-semibold text-medical-700">07</span>
-            <span class="min-w-0 flex-1">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span class="font-semibold uppercase tracking-[0.15em] text-medical-600">Módulo 7</span>
-                <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-                  <svg class="h-3.5 w-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  </svg>
-                  Disponible el Lunes  29/03 
-                </span>
-              </span>
-              <span class="mt-0.5 block text-base font-medium text-slate-900 sm:text-lg">Salud oral a lo largo de la vida</span>
-            </span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-medical-600 sm:text-sm">
-              <span class="toggle-more">Ver más</span>
-              <span class="toggle-less">Ver menos</span>
-              <svg class="chevron h-5 w-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="border-t border-slate-100 px-4 py-4 sm:px-6">
-            <ol class="grid gap-2 sm:grid-cols-2">
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">I.</span>Una mirada de curso de vida. <br>La salud bucal cambia con el desarrollo y el envejecimiento.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">II.</span>Infancia y desarrollo.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">III.</span>Adolescencia y adultez.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">IV.</span>Embarazo: una etapa de cambios biológicos.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">V.</span>Envejecimiento y salud oral.</li>
-              <li class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><span class="mr-2 font-semibold text-medical-600">VI.</span>Integrar a lo largo de la vida. <br>Contexto, etapa de vida y susceptibilidad individual.</li>
-            </ol>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
-    <!-- CIERRE -->
-    <section class="mt-8 grid gap-8 rounded-3xl bg-gradient-to-br from-medical-700 to-medical-800 px-6 py-7 text-white shadow-lg shadow-medical-800/15 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10 lg:py-9">
+      <!-- Rigor científico -->
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-medical-100">Una mirada clínica integrativa</p>
-        <p class="mt-2 max-w-3xl text-lg leading-relaxed text-white/90">
-          Comprender la salud oral en su contexto permite formular mejores preguntas, interpretar la evidencia con criterio y tomar decisiones clínicas más informadas.
+        <div class="flex justify-center mb-3">
+          <svg class="w-9 h-9 text-medical-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v6.5L4.5 18a2 2 0 001.7 3h11.6a2 2 0 001.7-3L14 9.5V3M8 14h8m-9.5 4h11" />
+            <circle cx="10" cy="17" r=".7" fill="currentColor"/>
+            <circle cx="14" cy="19" r=".7" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="text-base font-bold text-slate-800">Evidencia científica comprobable</p>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+          Rigor científico demostrado, refutando las pseudociencias y actualización permanente
         </p>
       </div>
-      <div class="flex items-center gap-4 border-t border-white/20 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-        <img
-          src="../img/hero.webp"
-          alt="Dra. Verónica Dubois"
-          class="h-24 w-24 shrink-0 rounded-full border-4 border-white/30 object-cover shadow-lg"
-        >
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-medical-100">Docente del curso</p>
-          <h3 class="mt-1 text-lg text-white" style="text-transform: none !important;">Dra. Od. Verónica A. Dubois</h3>
-          <a
-            href="https://odontobio.vercel.app/#sobre"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-2 inline-flex items-center gap-2 rounded-full bg-[#C98A6E] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#B77960] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Conocé más
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M14 4h6v6m-1-5-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+
+      <!-- Biología humana -->
+      <div>
+        <div class="flex justify-center mb-3">
+          <svg class="w-9 h-9 text-medical-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 3c4 0 3 5 5 5s1-5 5-5M7 21c4 0 3-5 5-5s1 5 5 5M7 3c-3 2-3 5 0 9s3 7 0 9m10-18c3 2 3 5 0 9s-3 7 0 9M7 12h10"/>
+          </svg>
+        </div>
+        <p class="text-base font-bold text-slate-800">Biología humana y microbiana real</p>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+          Comprender la fisiología, la biología molecular, la microbiología y todos sus procesos e interacciones
+        </p>
+      </div>
+
+      <!-- Pensamiento crítico -->
+      <div>
+        <div class="flex justify-center mb-3">
+          <svg class="w-9 h-9 text-medical-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a7 7 0 00-4.5 12.36c.8.67 1.5 1.54 1.5 2.64h6c0-1.1.7-1.97 1.5-2.64A7 7 0 0012 3zM9 21h6m-5-3h4m-2-15v2m-7.07.93l1.42 1.42m12.3-1.42l-1.42 1.42"/>
+            <path stroke-linecap="round" d="M9 11l2 2 4-4"/>
+          </svg>
+        </div>
+        <p class="text-base font-bold text-slate-800">Pensamiento crítico</p>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+          Cuestionar, analizar, preguntarnos y reflexionar: la base de la práctica clínica y la investigación
+        </p>
+      </div>
+
+      <!-- Visión integrativa -->
+      <div>
+        <div class="flex justify-center mb-3">
+          <svg class="w-9 h-9 text-medical-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="3"/>
+            <circle cx="5" cy="5" r="2"/>
+            <circle cx="19" cy="5" r="2"/>
+            <circle cx="5" cy="19" r="2"/>
+            <circle cx="19" cy="19" r="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 6.5l3 3m7-3l-3 3m-7 8l3-3m7 3l-3-3"/>
+          </svg>
+        </div>
+        <p class="text-base font-bold text-slate-800">Visión integrativa aplicable</p>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+          Una mirada interdisciplinaria de la salud sin caer en recetas mágicas ni simplificaciones que no respetan la complejidad del organismo
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ========== CURSOS ========== -->
+    <section id="cursos" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+      <div class="mb-14 animate-slide-up">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-medical-600 text-white shadow-md shadow-medical-500/25">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+  </svg>
+</span>
+          <span class="text-xs font-semibold tracking-widest text-teal-600 uppercase">Programas formativos</span>
+        </div>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Cursos y formaciones disponibles
+        </h3>
+        <p class="mt-3 text-slate-600 text-lg max-w-2xl leading-relaxed">
+          Seleccioná el programa que mejor se adapte a tu interés formativo. Cada uno está diseñado para ofrecerte una experiencia de aprendizaje completa, con contenidos actualizados y aplicables.
+        </p>
+      </div>
+
+      <!-- Grid de cursos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+
+        <!-- Curso 1 -->
+        <a href="cursos/microbiota-oral.html" class="group relative bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden hover:shadow-card-hover hover:border-medical-200/60 transition-all duration-300 hover:-translate-y-1.5">
+      <div class="relative h-48 overflow-hidden">
+    <img src="img/curso-01.jpg"
+         alt="Odontología Clínica"
+         class="course-image w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+
+    <div class="absolute top-4 left-4">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 backdrop-blur text-medical-700 font-bold text-sm shadow-md">
+        01
+      </span>
+    </div>
+
+    <div class="absolute top-3 right-3">
+      <div class="bg-red-600 text-white rounded-xl px-3 py-2 shadow-xl text-center border-2 border-white/80 -rotate-3">
+        <div class="text-2xl font-black leading-none">80% OFF</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider mt-1">Precio especial</div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-3 left-4">
+      <span class="text-[10px] font-semibold tracking-wide text-white uppercase">
+        Curso dictado en FOUBA 2026
+      </span>
+    </div>
+</div>
+          
+          <div class="p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-medical-700 transition-colors leading-snug">
+              MICROBIOTA ORAL Y SU RELACIÓN CON LA SALUD SISTÉMICA
+            </h4>
+            <p class="text-slate-500 text-[14.5px] leading-relaxed mb-5">
+              Brindar una comprensión profunda de la microbiota oral y su impacto en la salud sistémica, integrando evidencia científica actual para favorecer un abordaje clínico informado basado en la interacción biológica-funcional.
+            </p>
+            
+            <div class="flex items-center gap-2 text-sm font-semibold text-medical-600">
+              Acceder al curso
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Curso 2 -->
+        <a href="cursos/odontologia-integrativa.html" class="group relative bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden hover:shadow-card-hover hover:border-medical-200/60 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="relative h-48 overflow-hidden">
+            <img src="img/curso-02.jpg" 
+                 alt="Odontología Integrativa" 
+                 class="course-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 backdrop-blur text-medical-700 font-bold text-sm shadow-md">
+                02
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="text-[15px] font-semibold px-3 py-1 rounded-full bg-medical-600 text-white shadow-sm">
+                INICIO: Febrero 2027
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-medical-700 transition-colors leading-snug">
+              Odontología Integrativa: Una visión sistémica más allá de la boca
+            </h4>
+            <p class="text-slate-500 text-[14.5px] leading-relaxed mb-5">
+              Los avances en la integración biológica con las ciencias biomédicas han ampliado la comprensión de la relación entre la salud oral y el resto del organismo. La cavidad oral constituye un ecosistema dinámico, influenciado por factores locales, sistémicos, ambientales y propios de cada individuo.
+            </p>
+            
+            <div class="flex items-center gap-2 text-sm font-semibold text-medical-600">
+              Acceder al curso
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Curso 3 -->
+        <a href="javascript:void(0);" class="group relative bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden hover:shadow-card-hover hover:border-medical-200/60 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="relative h-48 overflow-hidden">
+            <img src="img/curso-04.jpg" 
+                 alt="Diagnóstico por Imágenes" 
+                 class="course-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 backdrop-blur text-medical-700 font-bold text-sm shadow-md">
+                03
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="text-[15px] font-semibold px-4 py-2 rounded-full bg-yellow-200 text-brown-800 shadow-sm">
+                Proximamente
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-medical-700 transition-colors leading-snug">
+               INMUNIDAD BUCAL: La clave biológica del éxito odontológico 
+            
+            </h4>
+            <p class="text-slate-500 text-[14.5px] leading-relaxed mb-5">
+              Comprender los mecanismos de defensa, inflamación y reparación de los tejidos para interpretar la respuesta biológica y optimizar los resultados de cada tratamiento odontológico.
+            </p>
+            
+            <div class="flex items-center gap-2 text-sm font-semibold text-medical-600">
+              Acceder al curso
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Curso 4 -->
+        <a href="cursos/curso1.html" class="hidden group relative bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden hover:shadow-card-hover hover:border-medical-200/60 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="relative h-48 overflow-hidden">
+            <img src="img/curso-03.jpg" 
+                 alt="Bioseguridad" 
+                 class="course-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 backdrop-blur text-medical-700 font-bold text-sm shadow-md">
+                04
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="text-[15px] font-semibold px-4 py-2 rounded-full bg-yellow-200 text-brown-800 shadow-sm">
+                Proximamente
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-medical-700 transition-colors leading-snug">
+              Salud bucal en nutrición integrativa
+            </h4>
+            <p class="text-slate-500 text-[14.5px] leading-relaxed mb-5">
+              La nutrición es la base de la salud bucal. Si sos nutricionista integrativa, no podés dejar de conocer cómo la salud bucal impacta en toda la salud digestiva, la salud sistémica y viceversa. Este curso te brindará herramientas para integrar la salud bucal en tu práctica profesional y adquirir el éxito que necesitas en tus tratamientos. 
+            </p>
+            
+            <div class="flex items-center gap-2 text-sm font-semibold text-medical-600">
+              Acceder al curso
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Curso 5 -->
+        <a href="cursos/curso1.html" class="hidden group relative bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden hover:shadow-card-hover hover:border-medical-200/60 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="relative h-48 overflow-hidden">
+            <img src="img/curso-05.jpg" 
+                 alt="Psiconeuroinmunología (PNI clínica) en Odontología" 
+                 class="course-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 backdrop-blur text-medical-700 font-bold text-sm shadow-md">
+                05
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="text-[15px] font-semibold px-4 py-2 rounded-full bg-yellow-200 text-brown-800 shadow-sm">
+                Proximamente
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-medical-700 transition-colors leading-snug">
+              Psiconeuroinmunología (PNI clínica) en Odontología
+            </h4>
+            <p class="text-slate-500 text-[14.5px] leading-relaxed mb-5">
+              Comprender la interacción entre el sistema nervioso, el sistema endocrino, el sistema inmunológico y las emociones, y cómo esta relación influye en la salud bucal y sistémica. Aplicar los principios de la PNI clínica para mejorar la práctica odontológica y la atención al paciente con una visión sistémica integrativa.
+            </p>
+            
+            <div class="flex items-center gap-2 text-sm font-semibold text-medical-600">
+              Acceder al curso
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- Curso 6 -->
+        <a href="cursos/curso1.html" class="hidden group relative bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden hover:shadow-card-hover hover:border-medical-200/60 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="relative h-48 overflow-hidden">
+            <img src="img/curso-06.jpg" 
+                 alt="Odontología mínimamente invasiva" 
+                 class="course-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/95 backdrop-blur text-medical-700 font-bold text-sm shadow-md">
+                06
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="text-[15px] font-semibold px-4 py-2 rounded-full bg-yellow-200 text-brown-800 shadow-sm">
+                Proximamente
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-6 sm:p-7">
+            <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-medical-700 transition-colors leading-snug">
+              Odontología mínimamente invasiva: Modulación del medioambiente bucal
+            </h4>
+            <p class="text-slate-500 text-[14.5px] leading-relaxed mb-5">
+              La odontología mínimamente invasiva busca preservar la estructura dental y mantener la salud bucal a largo plazo. Este curso explora estrategias para modular el medioambiente bucal, prevenir la progresión de enfermedades y optimizar los resultados clínicos mediante técnicas y materiales restauradores avanzados.
+            </p>
+            
+            <div class="flex items-center gap-2 text-sm font-semibold text-medical-600">
+              Acceder al curso
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ========== ENFOQUE ========== -->
+   
+<section id="enfoque" class="bg-white border-y border-slate-200/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+    <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+      <!-- Columna izquierda: Filosofía -->
+      <div>
+        <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-widest text-teal-600 uppercase mb-5">
+          <span class="w-8 h-px bg-gradient-to-r from-teal-400 to-medical-400"></span>
+          Nuestra filosofía
+        </div>
+
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+          Una mirada integrativa de la salud
+        </h3>
+
+        <p class="text-slate-600 text-lg leading-relaxed mb-8">
+          Entendemos la salud como un equilibrio dinámico en el que interactúan múltiples sistemas y procesos biológicos a nivel celular y molecular. Nuestra propuesta busca ir más allá de una visión fragmentada del organismo, integrando conocimientos científicos para comprender cómo funciona, qué factores influyen en su equilibrio y cómo favorecer su capacidad de adaptación, regulación y bienestar.
+        </p>
+
+        <ul class="space-y-4">
+
+          <li class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-medical-100 to-teal-100 text-medical-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="text-slate-700 font-medium">
+              Conocimiento científico actualizado y basado en evidencia comprobable
+            </span>
+          </li>
+
+          <li class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-medical-100 to-teal-100 text-medical-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="text-slate-700 font-medium">
+              Comprensión del organismo como un sistema interconectado
+            </span>
+          </li>
+
+          <li class="flex items-start gap-3.5">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-medical-100 to-teal-100 text-medical-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="text-slate-700 font-medium">
+              Una mirada integrativa orientada a la prevención, la regulación biológica real, el estilo de vida y el bienestar
+            </span>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- Columna derecha: Formación -->
+      <div class="relative">
+        <div class="absolute -inset-5 bg-gradient-to-br from-medical-100/60 to-teal-100/50 rounded-3xl blur-2xl"></div>
+
+        <div class="relative rounded-2xl overflow-hidden shadow-card min-h-[440px] group">
+
+  <!-- Imagen de fondo -->
+  <img src="img/lab.webp"
+       alt="Investigación científica y salud integrativa"
+       class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+  <!-- Degradado suave -->
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/35 to-transparent"></div>
+
+  <!-- Contenido -->
+  <div class="relative z-10 min-h-[550px] flex flex-col justify-end p-8 sm:p-10">
+
+    <div class="w-12 h-12 rounded-xl bg-medical-600 flex items-center justify-center mb-5 shadow-lg shadow-medical-500/25">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+    </div>
+
+    <h4 class="text-2xl font-bold text-white mb-3">
+      Ciencia para comprender la salud
+    </h4>
+
+    <p class="text-slate-100 leading-relaxed text-[15px] max-w-lg">
+      Creamos propuestas educativas que conectan los avances científicos con una comprensión profunda del organismo humano, el componente microbiano, sus mecanismos de regulación, su capacidad de mantener y recuperar el equilibrio.
+    </p>
+
+  </div>
+</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- ========== CTA FINAL ========== -->
+    <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-13">
+      <div class="relative bg-white rounded-3xl border border-slate-200/80 shadow-card overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-medical-50/60 via-transparent to-teal-50/50 pointer-events-none"></div>
+        <div class="absolute -top-28 -right-28 w-72 h-72 bg-medical-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-teal-200/30 rounded-full blur-3xl"></div>
+        
+        <div class="relative p-12 sm:p-16 lg:p-20 text-center">
+          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
+            ¿Listo para actualizar tu práctica?
+          </h3>
+          <p class="text-slate-500 max-w-xl mx-auto mb-10 text-lg leading-relaxed">
+            Accedé a los cursos disponibles y comenzá tu formación en salud integrativa con contenido exclusivo y de alto nivel.
+          </p>
+          
+          <a href="https://wa.me/5492236662804"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold px-9 py-4 rounded-xl shadow-lg shadow-green-600/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-green-600/35">
+
+  Consultanos por WhatsApp
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.26-1.38a9.9 9.9 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 19.05 4.9 9.86 9.86 0 0 0 12.04 2zm0 18.16h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.27-4.39c0-4.55 3.71-8.26 8.27-8.26a8.2 8.2 0 0 1 5.84 2.42 8.2 8.2 0 0 1 2.42 5.85c0 4.55-3.71 8.24-8.27 8.24zm4.53-6.18c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.55.13-.16.25-.64.81-.78.97-.14.16-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.38-1.73-.14-.25-.01-.39.11-.52.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.13-.55-1.33-.75-1.82-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.06s.89 2.39 1.01 2.55c.12.16 1.75 2.67 4.25 3.74.59.25 1.05.4 1.41.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/>
+  </svg>
+</a>
         </div>
       </div>
     </section>
+
+    
+<!-- CIERRE -->
+<section class="max-w-7xl mx-auto mt-8 mb-10 px-4 sm:px-6">
+  <div class="grid gap-8 rounded-3xl bg-gradient-to-br from-medical-700 to-medical-800 px-6 py-7 text-white shadow-lg shadow-medical-800/15 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10 lg:py-9">
+
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-medical-100">
+        Una mirada clínica integrativa
+      </p>
+      <p class="mt-2 max-w-3xl text-lg leading-relaxed text-white/90">
+        Comprender la salud oral en su contexto permite formular mejores preguntas, interpretar la evidencia con criterio y tomar decisiones clínicas más informadas.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-4 border-t border-white/20 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+      <img
+        src="img/hero.webp"
+        alt="Dra. Verónica Dubois"
+        class="h-24 w-24 shrink-0 rounded-full border-4 border-white/30 object-cover shadow-lg"
+      >
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-medical-100">
+          Docente del curso
+        </p>
+        <h3 class="mt-1 text-lg text-white" style="text-transform: none !important;">
+          Dra. Od. Verónica A. Dubois
+        </h3>
+
+        <a
+          href="https://odontobio.vercel.app/#sobre"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-flex items-center gap-2 rounded-full bg-[#C98A6E] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#B77960] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Conocé más
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M14 4h6v6m-1-5-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="mt-12 border-t border-slate-200/70">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6">
-      <img
-        src="../img/logo.png"
-        alt="Odontobio"
-        class="h-11 w-auto max-w-[220px] object-contain mix-blend-multiply"
-      >
-      <p class="text-center text-sm text-slate-400">
-        © 2026 · Odontobio - Odontología Científica. Todos los derechos reservados.
-      </p>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/60 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <img src="img/logo.png" alt="OdontoBio" class="h-12 w-auto max-w-[220px] object-contain mix-blend-multiply">
+        
+        <nav class="flex flex-wrap justify-center gap-7 text-sm text-slate-500 font-medium">
+          <a href="#inicio" class="hover:text-medical-600 transition-colors">Inicio</a>
+          <a href="#cursos" class="hover:text-medical-600 transition-colors">Cursos</a>
+          <a href="#enfoque" class="hover:text-medical-600 transition-colors">Enfoque</a>
+          <a href="#contacto" class="hover:text-medical-600 transition-colors">Contacto</a>
+        </nav>
+        
+        <p class="text-sm text-slate-400">
+          © 2026 · Odontobio - Odontología Científica. Dra. Od. Verónica A. Dubois.Todos los derechos reservados.
+        </p>
+      </div>
     </div>
   </footer>
 
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
 </body>
 </html>

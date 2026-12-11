@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odontología integrativa | Programa del curso</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="cursos.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medical: {
+              50:  '#f9f7f4',
+              100: '#f1ebe4',
+              200: '#e6ddd3',
+              300: '#d8c8b7',
+              400: '#a8b8ae',
+              500: '#7d9a8c',
+              600: '#64806f',
+              700: '#526b5d',
+              800: '#3e3734',
+              900: '#2b2623',
+            },
+            teal: {
+              50:  '#fbf3ee',
+              100: '#f0dcd0',
+              200: '#e8cbbb',
+              300: '#dcb59d',
+              400: '#d2a184',
+              500: '#c98a6e',
+              600: '#b77960',
+              700: '#9c624e',
+            },
+            slate: {
+              50:  '#f9f7f4',
+              100: '#f1ebe4',
+              200: '#e6ddd3',
+              300: '#d7cec4',
+              400: '#a69d96',
+              500: '#5e5651',
+              600: '#5e5651',
+              700: '#3e3734',
+              800: '#2b2623',
+              900: '#2b2623',
+            }
+          },
+          boxShadow: {
+            'glow': '0 0 40px -10px rgba(125, 154, 140, 0.25)',
+            'card': '0 20px 50px -15px rgba(0, 0, 0, 0.08)',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.4s ease-out',
+            'slide-up': 'slideUp 0.4s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-medical-200/90 backdrop-blur-xl border-b border-slate-200/70 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <img src="../img/logo.png" alt="OdontoBio" class="h-12 w-auto max-w-[220px] object-contain mix-blend-multiply">
+        </div>
+
+        <!-- Usuario / Login -->
+        <div class="flex items-center gap-3">
+          <div id="user-section" class="hidden items-center gap-3">
+            <div class="hidden sm:flex flex-col items-end mr-1">
+              <span id="user-name" class="text-sm font-semibold text-slate-800"></span>
+              <span id="user-email" class="text-xs text-slate-500"></span>
+            </div>
+            <img id="user-picture" class="w-9 h-9 rounded-full ring-2 ring-medical-100 object-cover shadow-sm" alt="Foto">
+            <span id="user-picture-fallback" class="hidden w-9 h-9 rounded-full ring-2 ring-medical-100 bg-medical-50 text-medical-700 items-center justify-center text-sm font-semibold" aria-hidden="true"></span>
+            <button onclick="logout()"
+                    class="text-sm font-medium text-slate-500 hover:text-red-600 px-3 py-1.5 rounded-lg hover:bg-red-50 transition-all">
+              Salir
+            </button>
+          </div>
+
+          <div id="login-button-container">
+            <button type="button" onclick="loginWithGoogle()"
+              class="inline-flex items-center gap-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 48 48">
+                <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.76 7.18l7.72 6c4.51-4.16 7.08-10.28 7.08-17.65z" />
+                <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" />
+                <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.72-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+              </svg>
+              Continuar con Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Título del curso -->
+    <div class="mb-12 animate-fade-in">
+      <div id="course-access-badge" class="inline-flex items-center gap-2 bg-gradient-to-r from-medical-50 to-teal-50 text-medical-700 text-xs font-semibold px-4 py-1.5 rounded-full mb-5 border border-medical-100/80 shadow-sm">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-medical-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-medical-500"></span>
+        </span>
+        Curso online · Disponible proximamente
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] max-w-3xl">
+        MICROBIOTA ORAL <br class="hidden sm:block">
+        <span class="bg-gradient-to-r from-medical-600 to-teal-500 bg-clip-text text-transparent">
+          Y SU RELACIÓN CON LA SALUD SISTÉMICA
+        </span>
+      </h2>
+
+      <p class="mt-5 text-slate-600 text-lg max-w-2xl leading-relaxed">
+        Brindar una comprensión profunda de la microbiota oral y su impacto en la salud sistémica, integrando evidencia científica actual para favorecer un abordaje clínico informado basado en la interacción biológica-funcional.
+      </p>
+    </div>
+
+    <!-- ========== ESTADO: BLOQUEADO ========== -->
+    <div id="locked-state" class="animate-slide-up">
+      <div class="relative bg-white rounded-3xl border border-slate-200/80 shadow-card overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-medical-50/50 via-transparent to-teal-50/40 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-medical-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-teal-200/30 rounded-full blur-3xl"></div>
+
+        <div class="relative p-12 sm:p-20 text-center">
+          <div class="w-20 h-20 mx-auto mb-8 rounded-2xl bg-gradient-to-br from-medical-500 to-teal-500 flex items-center justify-center shadow-lg shadow-medical-500/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Contenido exclusivo</h3>
+          <p class="text-slate-500 max-w-md mx-auto mb-10 text-lg leading-relaxed">
+            Es necesario iniciar sesión con Google para acceder al contenido del curso.
+          </p>
+
+          <div class="flex justify-center">
+            <button type="button" onclick="loginWithGoogle()"
+                    class="inline-flex items-center justify-center gap-2 bg-medical-600 hover:bg-medical-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-medical-600/20 transition-colors">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 48 48">
+                <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.76 7.18l7.72 6c4.51-4.16 7.08-10.28 7.08-17.65z" />
+                <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" />
+                <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.72-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+              </svg>
+              Continuar con Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ESTADO: CARGANDO ========== -->
+    <div id="loading-state" class="hidden">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-card p-20 text-center">
+        <div class="relative w-16 h-16 mx-auto mb-6">
+          <div class="absolute inset-0 rounded-full border-[3px] border-medical-100"></div>
+          <div class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-medical-500 animate-spin"></div>
+        </div>
+        <h3 class="text-xl font-semibold text-slate-800">Verificando acceso...</h3>
+        <p class="text-slate-500 mt-2">Consultando permisos en Google Drive</p>
+      </div>
+    </div>
+
+    <!-- ========== ESTADO: SIN ACCESO ========== -->
+    <div id="no-access-state" class="hidden">
+      <div class="bg-white rounded-3xl border border-red-100 shadow-card overflow-hidden">
+        <div class="p-12 sm:p-16 text-center">
+          <div class="w-20 h-20 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-3">Adquirí el curso para acceder</h3>
+          <p class="text-slate-500 max-w-md mx-auto mb-2 text-lg">
+            La cuenta <strong id="denied-email" class="text-slate-800"></strong> todavía no tiene acceso a este curso. Adquirilo para ver todo el contenido.
+          </p>
+          <a href="https://compra" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-medical-600 hover:bg-medical-700 text-white font-medium px-6 py-3 rounded-xl transition-all shadow-lg shadow-medical-600/20 mb-5">
+            Adquirir el curso
+          </a>
+          <p class="text-slate-400 text-sm mb-8">Si ya lo adquiriste, probá con la cuenta de Google asociada a la compra o contactá al administrador del curso.</p>
+          <button onclick="logout()"
+                  class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-medium px-6 py-3 rounded-xl transition-all shadow-lg shadow-slate-900/10">
+            Probar con otra cuenta
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== CONTENIDO PRIVADO (solo visible con acceso) ========== -->
+    <div id="content-state" class="hidden animate-slide-up">
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-card overflow-hidden">
+
+        <!-- Barra de tabs -->
+        <div class="bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 px-4 sm:px-6 pt-5 pb-4">
+          <div class="flex gap-2.5 overflow-x-auto tabs-scroll pb-1" id="tabs-container">
+            <!-- Tabs generados por JS -->
+          </div>
+        </div>
+
+        <!-- Contenido de la clase activa -->
+        <div class="p-5 sm:p-8 lg:p-10" id="lesson-container">
+          <!-- Se genera dinámicamente -->
+        </div>
+      </div>
+    </div>
+
+    <!-- DICTANTE -->
+    <section class="mt-10 grid gap-8 rounded-3xl bg-gradient-to-br from-medical-700 to-medical-800 px-6 py-7 text-white shadow-lg shadow-medical-800/15 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10 lg:py-9">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-medical-100">Una mirada clínica integrativa</p>
+        <p class="mt-2 max-w-3xl text-lg leading-relaxed text-white/90">
+          Comprender la salud oral en su contexto permite formular mejores preguntas, interpretar la evidencia con criterio y tomar decisiones clínicas más informadas.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 border-t border-white/20 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <img
+          src="../img/hero.webp"
+          alt="Dra. Verónica Dubois"
+          class="h-24 w-24 shrink-0 rounded-full border-4 border-white/30 object-cover shadow-lg"
+        >
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-medical-100">Docente del curso</p>
+          <h3 class="instructor-name mt-1 text-lg text-white">Dra. Od. Verónica A. Dubois</h3>
+          <a
+            href="https://odontobio.vercel.app/#sobre"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 inline-flex items-center gap-2 rounded-full bg-[#C98A6E] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#B77960] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Conocé más
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14 4h6v6m-1-5-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/60 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <img src="../img/logo.png" alt="OdontoBio" class="h-12 w-auto max-w-[220px] object-contain mix-blend-multiply">
+      <p class="text-sm text-slate-400">
+        © 2026 · Odontobio - Odontología Cientifica Integrativa. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ======================================================
+    //  CONFIGURACIÓN
+    // ======================================================
+    const CLIENT_ID = "918092486162-gauid8fbmpvaspll9h7dqpof4t1v67og.apps.googleusercontent.com";
+
+    const LESSONS = [
+      {
+        number: "01",
+        title: "Introducción a la Odontología Clínica Moderna",
+        description: `
+          <p class="mb-4">En esta primera clase abordamos los fundamentos actuales de la práctica odontológica clínica, incluyendo los cambios más relevantes en diagnóstico y planificación de tratamientos.</p>
+          <p class="mb-4">Revisaremos los protocolos actualizados de anamnesis, examen clínico y los criterios de decisión terapéutica basados en evidencia.</p>
+          <ul class="space-y-2 mt-4">
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-medical-500 flex-shrink-0"></span>
+              <span>Evolución de la odontología mínimamente invasiva</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-medical-500 flex-shrink-0"></span>
+              <span>Herramientas digitales en el diagnóstico</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-medical-500 flex-shrink-0"></span>
+              <span>Comunicación efectiva con el paciente</span>
+            </li>
+          </ul>
+        `,
+        fileId: "1kM6xNimG4KdANemMf2XqGW8bZsKGPAL4"
+      },
+      {
+        number: "02",
+        title: "Diagnóstico por Imágenes y Planificación",
+        description: `
+          <p class="mb-4">Profundizamos en el uso racional de las imágenes diagnósticas y cómo integrarlas en la planificación de tratamientos complejos.</p>
+          <ul class="space-y-2 mt-4">
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></span>
+              <span>Indicaciones precisas de radiografías y CBCT</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></span>
+              <span>Errores comunes en la interpretación</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0"></span>
+              <span>Planificación digital de implantes y prótesis</span>
+            </li>
+          </ul>
+        `,
+        fileId: "1kM6xNimG4KdANemMf2XqGW8bZsKGPAL4"
+      },
+      {
+        number: "03",
+        title: "Bioseguridad y Control de Infecciones",
+        description: `
+          <p class="mb-4">Actualización completa sobre normas de bioseguridad, esterilización y manejo de riesgos biológicos en el consultorio odontológico.</p>
+          <p>Incluye las recomendaciones más recientes de organismos internacionales y su aplicación práctica en el día a día.</p>
+        `,
+        fileId: "1kM6xNimG4KdANemMf2XqGW8bZsKGPAL4"
+      }
+    ];
+    // ======================================================
+
+    const SCOPES = "openid email profile https://www.googleapis.com/auth/drive.metadata.readonly";
+    let tokenClient = null;
+    let accessToken = null;
+    let currentUser = null;
+    let activeLesson = 0;
+
+    // ---------- Tabs & Lesson ----------
+    function renderTabs() {
+      const container = document.getElementById("tabs-container");
+      container.innerHTML = LESSONS.map((lesson, i) => `
+        <button onclick="switchLesson(${i})"
+          class="tab flex-shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap
+                 ${i === activeLesson ? 'active' : ''}">
+          <span class="opacity-70 mr-1.5 font-bold">${lesson.number}</span>
+          ${lesson.title}
+        </button>
+      `).join("");
+    }
+
+    function renderLesson() {
+      const lesson = LESSONS[activeLesson];
+      const container = document.getElementById("lesson-container");
+
+      container.innerHTML = `
+        <div class="animate-slide-up">
+          <!-- Header de clase -->
+          <div class="mb-8">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-medical-500 to-teal-500 text-white text-sm font-bold shadow-md shadow-medical-500/20">
+                ${lesson.number}
+              </span>
+              <span class="text-xs font-semibold tracking-widest text-teal-600 uppercase">Clase ${lesson.number}</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+              ${lesson.title}
+            </h3>
+          </div>
+
+          <!-- Video -->
+          <div class="video-wrapper mb-10 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5">
+            <iframe
+              src="https://drive.google.com/file/d/${lesson.fileId}/preview"
+              allow="autoplay"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Descripción -->
+          <div class="relative bg-gradient-to-br from-slate-50 to-white rounded-2xl p-6 sm:p-8 border border-slate-100">
+            <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-medical-500 to-teal-500 rounded-l-2xl"></div>
+
+            <div class="flex items-center gap-2 mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-medical-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <h4 class="text-sm font-bold text-slate-700 uppercase tracking-wide">Contenido de la clase</h4>
+            </div>
+
+            <div class="text-slate-600 leading-relaxed text-[15px]">
+              ${lesson.description}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchLesson(index) {
+      activeLesson = index;
+      renderTabs();
+      renderLesson();
+    }
+
+    // ---------- Auth ----------
+    function initTokenClient() {
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: async (response) => {
+          if (response.error) {
+            showLocked();
+            return;
+          }
+
+          accessToken = response.access_token;
+          const expiresIn = Number(response.expires_in);
+          if (expiresIn > 0) {
+            sessionStorage.setItem("googleSession", JSON.stringify({
+              accessToken,
+              expiresAt: Date.now() + expiresIn * 1000
+            }));
+          }
+          showLoading();
+
+          try {
+            await loadAuthenticatedUser();
+          } catch {
+            sessionStorage.removeItem("googleSession");
+            accessToken = null;
+            currentUser = null;
+            showLocked();
+          }
+        },
+      });
+    }
+
+    async function loadAuthenticatedUser() {
+      const userResponse = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!userResponse.ok) throw new Error("No se pudo obtener el perfil de Google");
+
+      const user = await userResponse.json();
+      currentUser = { email: user.email, name: user.name, picture: user.picture };
+      showUserInfo();
+      await checkDriveAccess();
+    }
+
+    function loginWithGoogle() {
+      if (!tokenClient && window.google?.accounts?.oauth2) initTokenClient();
+      if (tokenClient) tokenClient.requestAccessToken({ prompt: "" });
+    }
+
+    async function checkDriveAccess() {
+      const fileId = LESSONS[0]?.fileId;
+      if (!accessToken || !fileId || fileId.includes("FILE_ID")) {
+        showNoAccess();
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${fileId}?fields=id&supportsAllDrives=true`,
+          { headers: { Authorization: `Bearer ${accessToken}` } }
+        );
+        if (response.ok) showContent();
+        else showNoAccess();
+      } catch {
+        showNoAccess();
+      }
+    }
+
+    // ---------- UI Helpers ----------
+    function hideAll() {
+      ["locked-state", "loading-state", "no-access-state", "content-state"]
+        .forEach(id => document.getElementById(id).classList.add("hidden"));
+    }
+
+    function showLoading() {
+      hideAll();
+      document.getElementById("loading-state").classList.remove("hidden");
+      document.getElementById("login-button-container").classList.add("hidden");
+    }
+
+    function showContent() {
+      hideAll();
+      document.getElementById("course-access-badge").classList.add("hidden");
+      document.getElementById("content-state").classList.remove("hidden");
+      document.getElementById("login-button-container").classList.add("hidden");
+      renderTabs();
+      renderLesson();
+    }
+
+    function showNoAccess() {
+      hideAll();
+      document.getElementById("course-access-badge").classList.remove("hidden");
+      document.getElementById("no-access-state").classList.remove("hidden");
+      document.getElementById("login-button-container").classList.add("hidden");
+      if (currentUser) {
+        document.getElementById("denied-email").textContent = currentUser.email;
+      }
+    }
+
+    function showLocked() {
+      hideAll();
+      document.getElementById("course-access-badge").classList.remove("hidden");
+      document.getElementById("locked-state").classList.remove("hidden");
+      document.getElementById("user-section").classList.add("hidden");
+      document.getElementById("user-section").classList.remove("flex");
+      document.getElementById("login-button-container").classList.remove("hidden");
+    }
+
+    function showUserInfo() {
+      if (!currentUser) return;
+      document.getElementById("user-name").textContent = currentUser.name || currentUser.email;
+      document.getElementById("user-email").textContent = currentUser.email;
+      const picture = document.getElementById("user-picture");
+      const fallback = document.getElementById("user-picture-fallback");
+      fallback.textContent = (currentUser.name || currentUser.email || "?").trim().charAt(0).toUpperCase();
+      picture.onerror = () => {
+        picture.classList.add("hidden");
+        fallback.classList.remove("hidden");
+        fallback.classList.add("flex");
+      };
+      picture.onload = () => {
+        picture.classList.remove("hidden");
+        fallback.classList.add("hidden");
+        fallback.classList.remove("flex");
+      };
+      if (currentUser.picture) {
+        picture.classList.remove("hidden");
+        picture.src = currentUser.picture;
+      } else {
+        picture.removeAttribute("src");
+        picture.classList.add("hidden");
+        fallback.classList.remove("hidden");
+        fallback.classList.add("flex");
+      }
+      const el = document.getElementById("user-section");
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function logout() {
+      sessionStorage.removeItem("googleSession");
+      accessToken = null;
+      currentUser = null;
+      showLocked();
+    }
+
+    // Init
+    window.onload = function() {
+      const check = setInterval(() => {
+        if (window.google?.accounts) {
+          clearInterval(check);
+          initTokenClient();
+          const savedSession = sessionStorage.getItem("googleSession");
+          if (savedSession) {
+            try {
+              const session = JSON.parse(savedSession);
+              if (session.accessToken && session.expiresAt > Date.now() + 30000) {
+                accessToken = session.accessToken;
+                showLoading();
+                loadAuthenticatedUser().catch(() => {
+                  sessionStorage.removeItem("googleSession");
+                  accessToken = null;
+                  currentUser = null;
+                  showLocked();
+                });
+              } else {
+                sessionStorage.removeItem("googleSession");
+              }
+            } catch {
+              sessionStorage.removeItem("googleSession");
+            }
+          }
+        }
+      }, 80);
+    };
+  </script>
+</body>
+</html>
